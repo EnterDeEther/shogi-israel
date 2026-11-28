@@ -272,6 +272,7 @@ const WHATSAPP = 'https://chat.whatsapp.com/Hl05iCdO2OY1rJIETuAien';
       const el = $('[data-me-hello]');
       el.textContent = 'שלום, ';
       const b = document.createElement('bdi');
+      b.className = 'nick';
       b.textContent = prof.nickname;
       el.append(b);
     } catch { }
@@ -303,6 +304,7 @@ const WHATSAPP = 'https://chat.whatsapp.com/Hl05iCdO2OY1rJIETuAien';
   .hello { display: grid; gap: 4px; }
   .hello .lead { margin-top: 8px; }
   .me h1 { font-size: var(--h-page); }
+  .me h1 :global(.nick) { font-size: 0.65em; }
   .me .lead { margin: 0; font-size: 18px; line-height: 1.6; color: var(--ink-2); }
   .me-grid { display: grid; gap: 12px; margin-top: 16px; }
   .me-main, .me-side { display: flex; flex-direction: column; gap: 12px; min-width: 0; }

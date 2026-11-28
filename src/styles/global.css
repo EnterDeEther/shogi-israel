@@ -217,6 +217,7 @@ a:hover { color: var(--seal-hover); }
 
 h1, h2, h3 { font-family: var(--f-display); line-height: var(--lh-head); margin: 0; font-weight: 900; text-wrap: balance; }
 h1 { font-size: var(--h-page); }
+.nick { overflow-wrap: anywhere; }
 h2 { font-size: var(--h-section); }
 h3 { font-size: var(--h-card); font-weight: 700; line-height: 1.35; }
 p, li, dd { text-wrap: pretty; }
