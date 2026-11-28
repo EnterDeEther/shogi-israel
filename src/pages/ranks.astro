@@ -126,17 +126,17 @@ const compare = [
 </Page>
 
 <style>
-  .lead { font-size: 19px; color: var(--ink); }
+  .lead { font-size: var(--fs-lg); line-height: 1.65; color: var(--ink); }
 
-  .short { margin: 20px 0 8px; padding: 14px 18px 4px; border: 1.5px solid var(--rule); border-inline-start: 4px solid var(--seal); border-radius: 8px; background: var(--washi-2); }
+  .short { margin: 24px 0 8px; padding: 12px 20px 4px; border: 1.5px solid var(--rule); border-inline-start: 4px solid var(--seal); border-radius: var(--r-btn); background: var(--washi-2); }
   .short-h { font-weight: 700; color: var(--ink) !important; margin-bottom: 6px !important; }
 
-  :global(.prose) .ladder { list-style: none; padding: 0; margin: 4px 0 16px; display: flex; flex-wrap: wrap; gap: 6px; }
+  :global(.prose) .ladder { list-style: none; padding: 0; margin: 4px 0 16px; display: flex; flex-wrap: wrap; gap: 8px; }
   :global(.prose) .ladder li { margin: 0; padding: 4px 12px; border: 1.5px solid var(--rule); border-radius: 999px; font-size: 15px; color: var(--ink); }
   :global(.prose) .ladder li.dan { border-color: var(--seal); }
 
   :global(.prose) .steps { list-style: none; padding: 0; margin: 0 0 16px; }
-  :global(.prose) .steps li { display: flex; gap: 12px; align-items: baseline; margin: 0 0 10px; }
+  :global(.prose) .steps li { display: flex; gap: 12px; align-items: baseline; margin: 0 0 12px; }
   .steps .n { flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--seal); color: #fff; display: inline-grid; place-items: center; font-weight: 700; font-size: 15px; }
 
   .table-wrap { overflow-x: auto; margin: 8px 0 12px; }
@@ -154,7 +154,7 @@ const compare = [
   }
   .kanji { display: inline-block; min-width: 3.2em; color: var(--seal); }
 
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0 8px; }
+  .cta { display: flex; flex-wrap: wrap; gap: var(--gap-btn); margin: 24px 0 8px; }
   .more { margin: 24px 0 16px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-  .more summary { cursor: pointer; padding: 14px 0; font-weight: 500; color: var(--muted); font-size: 15px; min-height: 24px; }
+  .more summary { cursor: pointer; padding: 12px 0; font-weight: 500; color: var(--muted); font-size: 15px; min-height: 24px; }
 </style>

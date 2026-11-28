@@ -164,6 +164,16 @@ const DESK_SETTINGS: NavLink = { href: '/settings/', label: 'הגדרות' };
   .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex-shrink: 0; }
   .logo { width: 44px; height: 44px; flex-shrink: 0; }
   .brand-name { font-family: var(--f-display); font-weight: 900; font-size: 22px; letter-spacing: -0.2px; white-space: nowrap; }
+  @media (max-width: 430px) {
+    .bar { gap: 8px; padding-inline: 14px; }
+    .brand { gap: 8px; }
+    .brand-name { font-size: 20px; }
+  }
+  @media (max-width: 389px) {
+    .bar { gap: 6px; }
+    .brand-name { font-size: 18px; }
+  }
+  @media (max-width: 540px) { :global(html[data-signed-in]) .bar > .install-mini { display: none; } }
   .ext { font-size: 0.8em; margin-inline-start: 4px; color: var(--muted); }
   .hint { display: block; font-size: 14px; font-weight: 400; color: var(--muted); line-height: 1.4; }
 
@@ -244,7 +254,7 @@ const DESK_SETTINGS: NavLink = { href: '/settings/', label: 'הגדרות' };
     color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; transition: transform .16s var(--ease-out);
   }
   .quick-tiles .tile:active { transform: scale(0.97); }
-  .quick-tiles .label { font-size: 16px; font-weight: 700; line-height: 1.3; }
+  .quick-tiles .label { font-size: var(--fs-sm); font-weight: 700; line-height: 1.3; text-wrap: balance; }
   .quick-tiles .hint { font-size: 13px; line-height: 1.35; }
   .quick-tiles .tile[aria-current="page"] { border-color: color-mix(in srgb, var(--seal) 45%, transparent); }
   @media (prefers-reduced-motion: reduce) { .quick-tiles .tile:active { transform: none; } }
@@ -290,7 +300,7 @@ const DESK_SETTINGS: NavLink = { href: '/settings/', label: 'הגדרות' };
   a[aria-current="page"] .ico { background: var(--seal); color: var(--on-seal); }
   .group { padding: 16px 0 8px; border-bottom: 1px solid var(--rule); }
   .group-title {
-    margin: 0 0 4px; font-family: inherit; font-size: 13px; font-weight: 700; letter-spacing: 0.4px; color: var(--seal);
+    margin: 0 0 4px; font-family: inherit; font-size: var(--fs-xs); font-weight: 700; letter-spacing: 0.4px; color: var(--seal);
   }
   .group ul { list-style: none; margin: 0; padding: 0; }
   .group a, .panel .solo {
@@ -381,6 +391,7 @@ const DESK_SETTINGS: NavLink = { href: '/settings/', label: 'הגדרות' };
   }
   @media (min-width: 1040px) and (max-width: 1139px) {
     .brand { margin-inline-end: 16px; }
+    :global(html:not([data-signed-in])) .bar .brand { margin-inline-end: 12px; }
     .bar:has(.settings-btn) .nav-wide { gap: 8px; }
     .bar .nav-wide .account { padding-inline: 10px; }
   }

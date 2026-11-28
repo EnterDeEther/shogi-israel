@@ -28,7 +28,7 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
 </Page>
 
 <style>
-  .toc { margin: 8px 0 20px; }
+  .toc { margin: 8px 0 24px; }
   .toc ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   nav.toc li { margin: 0; }
   .toc a {
@@ -38,9 +38,9 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
   }
   @media (hover: hover) and (pointer: fine) { .toc a:hover { border-color: var(--seal); color: var(--seal); } }
   .qa {
-    margin: 0 0 14px; padding: 16px 20px 6px; background: var(--surface); border: 1px solid var(--rule); border-radius: 12px;
+    margin: 0 0 16px; padding: 16px 20px 8px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-card);
     box-shadow: var(--shadow-1); scroll-margin-top: 84px;
   }
-  section.qa :global(h2) { margin: 0 0 8px; font-size: clamp(21px, 4vw, 25px); }
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 8px; }
+  section.qa :global(h2) { margin: 0 0 6px; font-size: var(--h-box); }
+  .cta { display: flex; flex-wrap: wrap; gap: var(--gap-btn); margin: 32px 0 8px; }
 </style>

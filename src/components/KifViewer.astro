@@ -66,10 +66,10 @@ import PieceToggle from './PieceToggle.astro';
   .kifv__tools { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .kifv__small, .kifv__nav button {
     appearance: none; border: 1.5px solid var(--ink); background: transparent; color: var(--ink);
-    border-radius: 6px; min-height: 44px; padding: 0 14px; font: 700 15px/1 var(--f-body); cursor: pointer;
+    border-radius: var(--r-btn-sm); min-height: var(--btn-sm); padding: 0 14px; font: 700 var(--fs-sm)/1 var(--f-body); cursor: pointer;
   }
-  .kifv__nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; max-width: 480px; }
-  .kifv__nav button { font-size: 18px; }
+  .kifv__nav { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-btn-sm); max-width: 480px; }
+  .kifv__nav button { min-height: var(--btn-md); border-radius: var(--r-btn); font-size: var(--fs-lg); }
   .kifv__nav button:hover, .kifv__small:hover { background: var(--washi-2); }
   .kifv__counter { margin: 8px 0 0; text-align: center; max-width: 480px; }
   .kifv__players :global(p) { margin: 0 0 4px; }
@@ -89,8 +89,8 @@ import PieceToggle from './PieceToggle.astro';
   .kifv__moves :global(button[aria-current]::before) { color: inherit; }
   .kifv__moves :global(.w) { font-weight: 700; }
   .kifv__moves :global(.k) { font-family: var(--f-kanji); font-size: 13px; opacity: 0.75; white-space: nowrap; }
-  .kifv__actions { display: flex; flex-wrap: wrap; gap: 8px; }
-  .kifv__actions .btn, .kifv__loadrow .btn { min-height: 48px; font-size: 16px; padding: 0 16px; }
+  .kifv__actions { display: flex; flex-wrap: wrap; gap: var(--gap-btn); }
+  .kifv__actions .btn, .kifv__loadrow .btn { min-height: var(--btn-md); font-size: var(--fs-md); padding: 0 16px; }
   .kifv__status { min-height: 1.6em; margin: 12px 0; font-weight: 700; }
   .kifv__status[data-kind="error"] { color: var(--seal); }
   .kifv__load label[for] { display: block; font-weight: 700; margin-bottom: 6px; }
@@ -98,7 +98,7 @@ import PieceToggle from './PieceToggle.astro';
     width: 100%; box-sizing: border-box; font: 14px/1.5 ui-monospace, 'Noto Sans JP', monospace; padding: 10px;
     border: 1.5px solid var(--rule); border-radius: 6px; background: var(--washi); color: var(--ink); resize: vertical;
   }
-  .kifv__loadrow { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+  .kifv__loadrow { display: flex; gap: var(--gap-btn); flex-wrap: wrap; margin-top: 8px; }
   .kifv__file { position: relative; overflow: hidden; }
   .kifv__file input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
   .kifv__file:focus-within { outline: 3px solid var(--focus); outline-offset: 2px; }

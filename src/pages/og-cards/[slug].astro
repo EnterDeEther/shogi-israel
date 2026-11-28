@@ -41,7 +41,8 @@ const { card } = Astro.props as { card: OgCard };
         const h = document.querySelector<HTMLElement>('[data-fit]')!;
         let size = 76;
         const lines = () => Math.round(h.getBoundingClientRect().height / (size * 1.12));
-        while (size > 48 && lines() > 2) { size -= 4; h.style.fontSize = size + 'px'; }
+        const wide = () => h.scrollWidth > h.parentElement!.clientWidth + 1;
+        while (size > 48 && (lines() > 2 || wide())) { size -= 4; h.style.fontSize = size + 'px'; }
         document.body.dataset.ready = '1';
       });
     </script>

@@ -138,7 +138,7 @@ const timeline = [
 </Page>
 
 <style>
-  .lead { font-size: 19px; color: var(--ink); }
+  .lead { font-size: var(--fs-lg); line-height: 1.65; color: var(--ink); }
 
   :global(.prose) .timeline { list-style: none; padding: 0; margin: 0 0 8px; position: relative; }
   .timeline::before { content: ""; position: absolute; inset-block: 10px; inset-inline-start: 7px; width: 2px; background: var(--rule); }
@@ -147,10 +147,10 @@ const timeline = [
     content: ""; position: absolute; inset-inline-start: 2px; top: 17px; width: 12px; height: 12px;
     border-radius: 50%; background: var(--washi); border: 2px solid var(--seal); box-sizing: border-box;
   }
-  .timeline a { display: flex; flex-direction: column; gap: 1px; padding: 10px 0; text-decoration: none; color: inherit; border-bottom: 1px solid var(--rule); }
+  .timeline a { display: flex; flex-direction: column; gap: 1px; padding: 12px 0; text-decoration: none; color: inherit; border-bottom: 1px solid var(--rule); }
   .timeline li:last-child a { border-bottom: 0; }
   .timeline a:hover .what { color: var(--seal); }
-  .when { font: 700 18px/1.3 var(--f-display); color: var(--seal); }
+  .when { font: 700 var(--fs-md)/1.3 var(--f-display); color: var(--seal); }
   .what { color: var(--ink-2); line-height: 1.5; }
   @media (min-width: 640px) {
     .timeline a { flex-direction: row; align-items: baseline; gap: 16px; }
@@ -165,16 +165,16 @@ const timeline = [
 
   .cards { display: grid; gap: 12px; margin: 0 0 16px; }
   @media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
-  .cards article { background: var(--washi-2); border: 1px solid var(--rule); border-radius: 6px; padding: 14px 16px 4px; }
-  .cards h3 { margin: 0 0 6px; font-size: 20px; color: var(--ink); }
+  .cards article { background: var(--washi-2); border: 1px solid var(--rule); border-radius: var(--r-card); padding: 12px 16px 4px; }
+  .cards h3 { margin: 0 0 6px; font-size: var(--h-card); color: var(--ink); }
 
   :global(.prose) .steps { list-style: none; padding: 0; margin: 0 0 16px; border-top: 1px solid var(--rule); }
-  :global(.prose) .steps li { display: flex; gap: 14px; align-items: baseline; margin: 0; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  :global(.prose) .steps li { display: flex; gap: 12px; align-items: baseline; margin: 0; padding: 12px 0; border-bottom: 1px solid var(--rule); }
   .steps .when { flex: 0 0 48px; }
 
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 18px 0 8px; }
+  .cta { display: flex; flex-wrap: wrap; gap: var(--gap-btn); margin: 24px 0 8px; }
 
   .more { margin: 32px 0 16px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
-  .more summary { cursor: pointer; padding: 14px 0; font-weight: 500; color: var(--muted); font-size: 15px; min-height: 24px; }
+  .more summary { cursor: pointer; padding: 12px 0; font-weight: 500; color: var(--muted); font-size: 15px; min-height: 24px; }
   :global(.prose) .sources ul { padding-inline-start: 22px; }
 </style>

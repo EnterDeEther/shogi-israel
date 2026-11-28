@@ -77,17 +77,17 @@ const { accounts = false } = Astro.props;
   @media (prefers-reduced-motion: reduce) { .grad[open] { animation: none; } }
   .grad-x { position: absolute; inset-inline-end: 8px; top: 8px; display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 10px; background: none; color: var(--washi); cursor: pointer; }
   .grad-x:hover { background: color-mix(in srgb, var(--washi) 15%, transparent); }
-  .grad-top { background: var(--ink); color: var(--washi); padding: 22px 20px 18px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
+  .grad-top { background: var(--ink); color: var(--washi); padding: 24px 20px 16px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; }
   .grad-top p { margin: 0; }
   .grad-seal { display: inline-flex; align-items: center; justify-content: center; min-width: 64px; height: 64px; padding: 0 10px; border-radius: 999px; background: var(--seal); color: var(--on-seal); font-family: var(--f-kanji); font-size: 21px; font-weight: 800; box-shadow: 0 0 0 5px color-mix(in srgb, var(--seal) 30%, transparent); margin-bottom: 4px; }
-  .grad-eyebrow { font-size: 14px; font-weight: 700; opacity: .8; }
+  .grad-eyebrow { font-size: var(--fs-xs); line-height: var(--lh-small); font-weight: 800; opacity: .8; }
   .grad h2:focus { outline: none; }
-  .grad h2 { margin: 0; font-family: var(--f-display); font-size: clamp(28px, 7vw, 36px); line-height: 1.15; color: inherit; }
-  .grad-lead { font-size: 15.5px; line-height: 1.6; opacity: .9; max-width: 30em; }
+  .grad h2 { margin: 0; font-family: var(--f-display); font-size: var(--h-section); line-height: var(--lh-head); color: inherit; }
+  .grad-lead { font-size: var(--fs-md); line-height: 1.6; opacity: .9; max-width: 30em; }
   .grad-share { margin-top: 6px; }
   .grad-share :global(.btn) { background: var(--washi); color: var(--ink); border-color: var(--washi); }
-  .grad-next { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 8px; }
-  .grad-next h3 { margin: 0; font-size: 19px; }
-  .grad-guest { margin: 0; font-size: 14.5px; line-height: 1.5; color: var(--ink-2); }
+  .grad-next { padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+  .grad-next h3 { margin: 0; font-size: var(--h-box); }
+  .grad-guest { margin: 0; font-size: var(--fs-xs); line-height: var(--lh-small); color: var(--ink-2); }
   .grad-done { align-self: center; min-width: 140px; justify-content: center; }
 </style>

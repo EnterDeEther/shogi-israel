@@ -44,6 +44,6 @@
   .sound-setting :global(.sw:checked) { background: var(--seal); border-color: var(--seal); }
   .sound-setting :global(.sw:checked::after) { inset-inline-start: 19px; border-color: var(--seal); }
   .sound-setting :global(.sw:focus-visible) { outline: 2px solid var(--ink); outline-offset: 2px; }
-  .sound-setting .btn { min-height: 44px; font-size: 15px; margin-top: 4px; }
+  .sound-setting .btn { min-height: var(--btn-sm); font-size: var(--fs-sm); border-radius: var(--r-btn-sm); margin-top: 4px; }
   @media (prefers-reduced-motion: reduce) { .sound-setting :global(.sw), .sound-setting :global(.sw::after) { transition: none; } }
 </style>
