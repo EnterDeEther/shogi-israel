@@ -11,7 +11,7 @@ import { chessNote, hasChessText, isChessRoute, setRoute, stageText } from './ro
 import { stageUrl } from './urls';
 import { average } from './util';
 import { courseNext } from '../lib/next-step';
-import { currentPieceSet, currentHebrewFont, HEBREW_FONTS } from '../lib/piece-set';
+import { currentPieceSet } from '../lib/piece-set';
 import { ICONS } from '../lib/icons';
 
 const congratsKeys = [
@@ -73,15 +73,21 @@ export function rich(text: string): DocumentFragment {
   });
   return f;
 }
+function runs(text: string): DocumentFragment {
+  const f = document.createDocumentFragment();
+  text.split(/([\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]+|[\u05d0-\u05ea\u05f3\u05f4]*[\u0591-\u05bd\u05bf-\u05c7][\u05d0-\u05ea\u05f3\u05f4\u0591-\u05bd\u05bf-\u05c7]*)/).forEach((t, j) => {
+    if (!t) return;
+    if (j % 2 === 0) f.append(t);
+    else f.append(/[\u0591-\u05c7]/.test(t) ? el('span', { class: 'nq' }, t) : el('span', { lang: 'ja', class: 'cjk' }, t));
+  });
+  return f;
+}
 function inline(text: string): DocumentFragment {
   const f = document.createDocumentFragment();
   text.split(/(\*\*[^*]+\*\*|\{\+?[KRBGSNLP]\}|\+?[KRBGSNLP](?:\d\d)?[-x*]\d\d[+=]?)/).forEach((part, i) => {
     if (!part) return;
-    if (i % 2 === 0)
-      part.split(/([\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff]+)/).forEach((t, j) => {
-        if (t) f.append(j % 2 === 1 ? el('span', { lang: 'ja', class: 'cjk' }, t) : t);
-      });
-    else if (part.startsWith('**')) f.append(el('strong', {}, part.slice(2, -2)));
+    if (i % 2 === 0) f.append(runs(part));
+    else if (part.startsWith('**')) f.append(el('strong', {}, runs(part.slice(2, -2))));
     else if (part.startsWith('{')) f.append(el('span', { class: 'pchip', 'data-p': part.slice(1, -1), 'aria-hidden': 'true' }));
     else f.append(el('bdi', { dir: 'auto', class: 'mvn' }, lessonMove(part)));
   });
@@ -764,13 +770,6 @@ export function pieceSetSwitch(): HTMLElement {
     el('button', { type: 'button', 'data-pieces-set': 'chess', 'aria-pressed': String(set === 'chess') }, i18n('il_chessSet')),
     el('button', { type: 'button', 'data-pieces-set': 'letters', 'aria-pressed': String(set === 'letters') }, i18n('il_letters')),
     el('button', { type: 'button', 'data-pieces-set': 'kanji', 'aria-pressed': String(set === 'kanji') }, i18n('il_kanji')),
-  );
-}
-
-export function hebrewFontSwitch(): HTMLElement {
-  const font = currentHebrewFont();
-  return el('div', { class: 'seg hfont-switch', role: 'group', 'aria-label': i18n('il_hebrewFont') },
-    ...HEBREW_FONTS.map((f) => el('button', { type: 'button', 'data-hfont-set': f.id, 'aria-pressed': String(f.id === font) }, f.label)),
   );
 }
 

@@ -1,10 +1,7 @@
 ---
 import '@fontsource-variable/heebo';
-import '@fontsource-variable/frank-ruhl-libre';
 import '@fontsource/shippori-mincho/800.css';
-import '@fontsource/noto-serif-hebrew/hebrew-800.css';
-import '@fontsource/suez-one/hebrew-400.css';
-import '@fontsource/secular-one/hebrew-400.css';
+import '../styles/fonts.css';
 import '../styles/global.css';
 import '../styles/piece-arrows.css';
 import Analytics from '@vercel/analytics/astro';
@@ -17,6 +14,10 @@ import { pageExists } from '../lib/live';
 import { ogImageFor, structuredData, ldJson } from '../lib/seo';
 import { accountsEnabled, AUTH_STORAGE_KEY } from '../lib/account-config';
 import { APP_GATE } from '../lib/app-lock';
+import krazaBlack from '../fonts/kraza-black.woff2?url';
+
+import.meta.glob('../fonts/private/ziv.css', { eager: true });
+const zivPreload = Object.values(import.meta.glob<string>(['../fonts/private/Ziv-Regular.woff2', '../fonts/private/Ziv-Bold.woff2'], { eager: true, query: '?url', import: 'default' }));
 
 interface Props {
   title: string;
@@ -34,11 +35,13 @@ const ogUrl = new URL(ogImage, Astro.site);
 const ld = noindex ? [] : structuredData(Astro.url.pathname, title, description);
 ---
 <!doctype html>
-<html lang="he" dir="rtl" data-pieces="hebrew" data-hfont="noto" data-pieces-default={piecesDefault}>
+<html lang="he" dir="rtl" data-pieces="hebrew" data-pieces-default={piecesDefault}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
+    <link rel="preload" href={krazaBlack} as="font" type="font/woff2" crossorigin />
+    {zivPreload.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
     {noindex && <meta name="robots" content="noindex" />}
@@ -91,6 +94,7 @@ const ld = noindex ? [] : structuredData(Astro.url.pathname, title, description)
         };
         try {
           localStorage.removeItem('pieces');
+          localStorage.removeItem('hebrewFont');
           var pieces = localStorage.getItem('pieceSet');
           if (!pieces && askedChess) {
             try { localStorage.setItem('pieceSetHint', 'chess'); } catch (e) { pieces = 'chess'; }
@@ -104,8 +108,6 @@ const ld = noindex ? [] : structuredData(Astro.url.pathname, title, description)
             if (route === 'chess' || (!route && (localStorage.getItem('pieceSetHint') === 'chess' || root.getAttribute('data-pieces-default') === 'chess'))) pieces = 'chess';
           }
           if (pieces === 'chess' || pieces === 'letters' || pieces === 'kanji') root.setAttribute('data-pieces', pieces);
-          var hfont = localStorage.getItem('hebrewFont');
-          if (hfont === 'suez' || hfont === 'secular') root.setAttribute('data-hfont', hfont);
           if (localStorage.getItem('gender') === 'f') {
             root.setAttribute('data-gender', 'f');
             var fill = function () {
@@ -159,27 +161,15 @@ const ld = noindex ? [] : structuredData(Astro.url.pathname, title, description)
       import '../scripts/info-tips';
     </script>
     <script>
-      import { pieceSetOf, hebrewFontOf, choosePieceSet, refreshPieceSet } from '../lib/piece-set';
+      import { pieceSetOf, choosePieceSet, refreshPieceSet } from '../lib/piece-set';
       const root = document.documentElement;
       const sync = () => {
         const set = pieceSetOf(root.getAttribute('data-pieces'));
         document.querySelectorAll<HTMLButtonElement>('[data-pieces-set]').forEach((b) => {
           b.setAttribute('aria-pressed', String(b.dataset.piecesSet === set));
         });
-        const font = hebrewFontOf(root.getAttribute('data-hfont'));
-        document.querySelectorAll<HTMLButtonElement>('[data-hfont-set]').forEach((b) => {
-          b.setAttribute('aria-pressed', String(b.dataset.hfontSet === font));
-        });
       };
       document.addEventListener('click', (e) => {
-        const fontBtn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-hfont-set]');
-        if (fontBtn) {
-          const font = hebrewFontOf(fontBtn.dataset.hfontSet);
-          root.setAttribute('data-hfont', font);
-          try { localStorage.setItem('hebrewFont', font); } catch {}
-          sync();
-          return;
-        }
         const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-pieces-set]');
         if (!btn) return;
         choosePieceSet(pieceSetOf(btn.dataset.piecesSet));

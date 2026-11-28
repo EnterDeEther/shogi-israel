@@ -1,0 +1,32 @@
+[
+  {
+    "file": "Ziv-Regular.woff2",
+    "weight": 400,
+    "sha256": "fe9a75c0e84cb24bd12360cd7924e565f324186c67611e2699b6e24c7226b6ab"
+  },
+  {
+    "file": "Ziv-Medium.woff2",
+    "weight": 500,
+    "sha256": "19e45275a6021a426de8d03470d5aac175d68984635a8a1d8cb815dd0d94839a"
+  },
+  {
+    "file": "Ziv-SemiBold.woff2",
+    "weight": 600,
+    "sha256": "f4b56f5926bb3f50362caff852d8885499025d6e79d51ac8199e5dbbd8dd50fe"
+  },
+  {
+    "file": "Ziv-Bold.woff2",
+    "weight": 700,
+    "sha256": "d71ff3411d5ae90280bef94fda37e6918c97bb81a6cc39c4e95abfca80de7ed2"
+  },
+  {
+    "file": "Ziv-ExtraBold.woff2",
+    "weight": 800,
+    "sha256": "d28d52b9e2587e8a9500a0d4db3bae6eb08799f510a582dc0659cb5cff4658ba"
+  },
+  {
+    "file": "Ziv-Black.woff2",
+    "weight": 900,
+    "sha256": "c2a59983f277145083c36d131be52dc0d0edd1763cafb625630f56258f053a1b"
+  }
+]
