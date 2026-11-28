@@ -94,13 +94,13 @@ import { LIMITS, TURNSTILE_SITE_KEY } from '../lib/contact';
 </script>
 
 <style>
-  .contact { display: grid; gap: 14px; max-width: var(--text); margin-top: 12px; }
+  .contact { display: grid; gap: 16px; max-width: var(--text); margin-top: 12px; }
   .contact__field { display: grid; gap: 6px; }
   .contact label { font-weight: 700; }
   .contact input, .contact textarea {
     width: 100%; box-sizing: border-box; min-height: 48px; padding: 10px 12px;
     font: 17px/1.5 var(--f-body); color: var(--ink); background: var(--washi);
-    border: 1.5px solid var(--rule); border-radius: 6px;
+    border: 1.5px solid var(--rule); border-radius: var(--r-btn-sm);
   }
   .contact textarea { resize: vertical; }
   .contact input:focus-visible, .contact textarea:focus-visible { outline: 2px solid var(--focus); outline-offset: 1px; border-color: var(--ink); }

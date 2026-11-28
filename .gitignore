@@ -16,3 +16,4 @@ dist/
 .DS_Store
 public/engines/
 .og-build/
+src/fonts/private/

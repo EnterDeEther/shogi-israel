@@ -130,17 +130,17 @@ const link = (key: string) => ({ href: stageUrl(key), title: stage(key).title })
 
 <style>
   .phases { list-style: none; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin: 0 0 16px; counter-reset: ph; }
-  .phases li { counter-increment: ph; border: 1px solid var(--rule); border-radius: 10px; padding: 12px 14px; margin: 0; }
+  .phases li { counter-increment: ph; border: 1px solid var(--rule); border-radius: var(--r-card); padding: 12px 16px; margin: 0; }
   .phases h3 { margin: 0 0 6px; }
   .phases h3::before { content: counter(ph) ". "; color: var(--seal); }
   .phases p { margin: 0; font-size: 15px; }
   .toc { display: flex; flex-wrap: wrap; gap: 8px 16px; margin: 0 0 8px; }
   .toc a { padding: 4px 12px; border: 1px solid var(--rule); border-radius: 999px; text-decoration: none; }
-  .lessons-head { margin: 18px 0 6px; font-weight: 600; color: var(--ink); }
+  .lessons-head { margin: 24px 0 8px; font-weight: 600; color: var(--ink); }
   .lessons { list-style: none; padding: 0; }
   .lessons li { margin-bottom: 4px; }
   .pairs { width: 100%; border-collapse: collapse; margin: 0 0 16px; font-size: 15px; }
-  .pairs th, .pairs td { text-align: start; padding: 8px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.5; }
+  .pairs th, .pairs td { text-align: start; padding: 8px 12px; border-bottom: 1px solid var(--rule); vertical-align: top; line-height: 1.5; }
   .pairs th { color: var(--ink); }
   @media (max-width: 640px) { .pairs { font-size: 14px; } .pairs th, .pairs td { padding: 6px; } }
 </style>

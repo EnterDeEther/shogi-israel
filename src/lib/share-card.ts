@@ -10,8 +10,8 @@ import { g } from './gender';
 const SIZE = 1080;
 const C = { washi: '#F6F1E7', washi2: '#EFE7D7', ink: '#1C1B19', ink2: '#4A463F', seal: '#B8361F' };
 const F = {
-  display: "'Frank Ruhl Libre Variable', 'Frank Ruhl Libre', 'Noto Serif Hebrew', serif",
-  body: "'Heebo Variable', 'Heebo', system-ui, sans-serif",
+  display: "'Kraza Sumi', 'Kraza Sumi Latin', 'Ziv', Arial, sans-serif",
+  body: "'Ziv', 'Heebo Symbols', Arial, sans-serif",
   kanji: "'Shippori Mincho', 'Noto Serif JP', serif",
 };
 

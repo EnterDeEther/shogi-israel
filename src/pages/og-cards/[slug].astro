@@ -1,12 +1,12 @@
 ---
-import '@fontsource-variable/heebo';
-import '@fontsource-variable/frank-ruhl-libre';
 import '@fontsource/shippori-mincho/800.css';
-import '@fontsource/noto-serif-hebrew/hebrew-800.css';
+import '../../styles/fonts.css';
 import '../../styles/global.css';
 import '../../styles/piece-arrows.css';
 import Board from '../../components/Board.astro';
 import { ogCards, ogSlug, type OgCard } from '../../lib/og-cards';
+
+import.meta.glob('../../fonts/private/ziv.css', { eager: true });
 
 export function getStaticPaths() {
   if (!process.env.OG_RENDER) return [];
@@ -41,7 +41,8 @@ const { card } = Astro.props as { card: OgCard };
         const h = document.querySelector<HTMLElement>('[data-fit]')!;
         let size = 76;
         const lines = () => Math.round(h.getBoundingClientRect().height / (size * 1.12));
-        while (size > 48 && lines() > 2) { size -= 4; h.style.fontSize = size + 'px'; }
+        const wide = () => h.scrollWidth > h.parentElement!.clientWidth + 1;
+        while (size > 48 && (lines() > 2 || wide())) { size -= 4; h.style.fontSize = size + 'px'; }
         document.body.dataset.ready = '1';
       });
     </script>
@@ -56,7 +57,7 @@ const { card } = Astro.props as { card: OgCard };
     background: var(--washi);
   }
   .side { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; }
-  .brand { display: flex; align-items: center; gap: 16px; font: 700 30px/1 var(--f-display); color: var(--ink); }
+  .brand { display: flex; align-items: center; gap: 16px; font: 900 30px/1 var(--f-display); color: var(--ink); }
   .brand img { width: 72px; height: 72px; }
   .brand.home img { width: 96px; height: 96px; }
   .brand.home + h1 { margin-top: 22px; font-size: 96px; }
@@ -79,5 +80,7 @@ const { card } = Astro.props as { card: OgCard };
   .board :global(.ph) { font-size: 24px; }
   .board :global(.ph.two) { font-size: 20px; }
   .board :global(.ph.crown) { font-size: 18px; }
+  .board :global(.bd .pc.pro .ph) { font-size: 19px; }
+  .board :global(.bd .pc.pro .ph.two) { font-size: 16px; }
   .board :global(.bd) { box-shadow: 0 18px 30px -16px rgba(60, 40, 20, 0.6); }
 </style>

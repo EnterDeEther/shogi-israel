@@ -63,19 +63,3 @@ export function choosePieceSet(set: PieceSet): void {
 export function refreshPieceSet(): void {
   applyPieceSet(savedPieceSet() ?? defaultPieceSet());
 }
-
-export type HebrewFont = 'noto' | 'suez' | 'secular';
-
-export const HEBREW_FONTS: { id: HebrewFont; label: string }[] = [
-  { id: 'noto', label: 'נוטו סריף' },
-  { id: 'suez', label: 'סואץ' },
-  { id: 'secular', label: 'סקולר' },
-];
-
-export function hebrewFontOf(v: string | null | undefined): HebrewFont {
-  return v === 'suez' || v === 'secular' ? v : 'noto';
-}
-
-export function currentHebrewFont(): HebrewFont {
-  return hebrewFontOf(document.documentElement.dataset.hfont);
-}

@@ -7,12 +7,8 @@
       "dependencies": {
         "@astrojs/mdx": "^8.1.1",
         "@astrojs/sitemap": "^3.7.4",
-        "@fontsource-variable/frank-ruhl-libre": "^5.3.0",
         "@fontsource-variable/heebo": "^5.3.0",
-        "@fontsource/noto-serif-hebrew": "^5.3.0",
-        "@fontsource/secular-one": "^5.3.0",
         "@fontsource/shippori-mincho": "^5.3.0",
-        "@fontsource/suez-one": "^5.3.0",
         "@mizarjp/yaneuraou.k-p": "7.6.3-alpha.0",
         "@supabase/supabase-js": "^2.118.0",
         "@vercel/analytics": "^2.0.1",
@@ -100,17 +96,13 @@
 
     "@emnapi/wasi-threads": ["@emnapi/wasi-threads@1.2.2", "", { "dependencies": { "tslib": "^2.4.0" } }, "sha512-c95qOXkHdydNKhscBTebqEC1CVAZpyqOfVfBzQ1qgzyl3gfeldUjIggDbIZgDKsHLgnsM+igH7TJ/eAasaVuMA=="],
 
-    "@fontsource-variable/frank-ruhl-libre": ["@fontsource-variable/frank-ruhl-libre@5.3.0", "", {}, "sha512-BgE4pEPDSXfg7741yQYdxB7XShRgdMTYoP4sdoRXfo0FCDWlQdDUm+o1xPcISC8+TTmC6ytvq+u/QmnpQ+EhpQ=="],
 
     "@fontsource-variable/heebo": ["@fontsource-variable/heebo@5.3.0", "", {}, "sha512-gaCKIbnx83+Za844O2dn4XYoAitS2jjBSj08bELHfCIL5gKMBDWl82oWte2CEBrnXwNMVJNd3ojZqFOd9+mCFg=="],
 
-    "@fontsource/noto-serif-hebrew": ["@fontsource/noto-serif-hebrew@5.3.0", "", {}, "sha512-UbTqdsCCQRYAxQ1ZNjWTcL+tbqYvCG0nhCSD0Y2CmWEfl32e71/DAlRw9IvhjEdCJnKJm0t9AOfiNiut1mHKeA=="],
 
-    "@fontsource/secular-one": ["@fontsource/secular-one@5.3.0", "", {}, "sha512-T9g2sz5egZ8DrZOMCbefurb98ZIJV50lexM83Mxk3rkvrZKIseyzH5PAbtRNtwTGXwPqlXORokFOStIZXixqvg=="],
 
     "@fontsource/shippori-mincho": ["@fontsource/shippori-mincho@5.3.0", "", {}, "sha512-S41kRxQuubAaYss+LeXu0IOc02RQwsPaJbR1cWZx4VV15hXaYZViH3WAve9HpDVFqKYd/BVk86Bg7lp9ytV3KQ=="],
 
-    "@fontsource/suez-one": ["@fontsource/suez-one@5.3.0", "", {}, "sha512-YOa3AShfn9vKIiouTstu+jtxxi5ruovegmKOG/kPxqwJoymvaHBINzHZuPazsviwEslEMCkNo+F0TMXpwFXLRg=="],
 
     "@img/colour": ["@img/colour@1.1.0", "", {}, "sha512-Td76q7j57o/tLVdgS746cYARfSyxk8iEfRxewL9h4OMzYhbW4TAcppl0mT4eyqXddh6L/jwoM75mo7ixa/pCeQ=="],
 

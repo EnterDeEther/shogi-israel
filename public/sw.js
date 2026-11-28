@@ -1,4 +1,4 @@
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `shogi-il-${VERSION}`;
 const OFFLINE = '/offline.html';
 const ASSET_MAX = 600;
