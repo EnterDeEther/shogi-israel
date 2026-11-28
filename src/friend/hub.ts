@@ -478,7 +478,7 @@ async function invitePage(root: HTMLElement, code: string, me: boolean): Promise
   nameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !playNow.disabled) { e.preventDefault(); void join(playNow); } });
   card(
     el('p', { class: 'friend-kicker' }, 'הזמנה למשחק שוגי'),
-    el('h2', {}, `הזמנה ${pre('מ', inv.inviter)}`, el('bdi', {}, inv.inviter), ' למשחק'),
+    el('h2', {}, `הזמנה ${pre('מ', inv.inviter)}`, el('bdi', { class: 'nick' }, inv.inviter), ' למשחק'),
     el('ul', { class: 'friend-facts' },
       el('li', {}, what),
       el('li', {}, yourSide),

@@ -178,7 +178,11 @@ import { APP_TOUR_URL } from '../lib/tour';
       const { getSession, getProfile } = await import('../lib/account');
       const s = await getSession();
       const prof = s && (await getProfile(s.user.id));
-      if (prof?.nickname) root.querySelector('[data-app-hello]')!.textContent = `שלום, ${prof.nickname}`;
+      if (!prof?.nickname) return;
+      const nick = document.createElement('bdi');
+      nick.className = 'nick';
+      nick.textContent = prof.nickname;
+      root.querySelector('[data-app-hello]')!.replaceChildren('שלום, ', nick);
     } catch {}
   }
 
