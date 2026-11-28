@@ -101,7 +101,8 @@ html[data-pieces="chess"] :is(.learn, .play) sg-pieces piece:is(.dragon, .horse,
 html[data-pieces="hebrew"] :is(.learn, .play) piece.bishop::after { font-size: clamp(11px, 3.8vw, 19px); }
 html[data-pieces="hebrew"] :is(.learn, .play) piece:is(.promotedsilver, .promotedknight, .promotedlance, .tokin)::after { font-size: clamp(11px, 3.4vw, 19px); }
 html[data-pieces="hebrew"] :is(.learn, .play) sg-pieces piece.bishop::after { font-size: clamp(22px, 7.6vw, 38px); }
-html[data-pieces="hebrew"] :is(.learn, .play) sg-pieces piece:is(.promotedsilver, .promotedknight, .promotedlance, .tokin)::after { font-size: clamp(22px, 6.8vw, 38px); }
+html[data-pieces="hebrew"] :is(.learn, .play) sg-pieces piece:is(.dragon, .horse)::after { font-size: clamp(21px, 7vw, 35px); }
+html[data-pieces="hebrew"] :is(.learn, .play) sg-pieces piece:is(.promotedsilver, .promotedknight, .promotedlance, .tokin)::after { font-size: clamp(18px, 5.4vw, 30px); }
 html[data-pieces="hebrew"] :is(.learn, .play) piece.king::after {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3E%3Cpath fill='%231C1B19' d='M1 3.2 5.6 7 10 .8 14.4 7 19 3.2 17.2 11.2H2.8Z'/%3E%3C/svg%3E"), var(--arrows, none);
   background-repeat: no-repeat; background-position: center 28%, center; background-size: 36% auto, 100% 100%;

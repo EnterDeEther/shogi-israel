@@ -141,6 +141,7 @@ a.friend-row__main:hover strong { text-decoration: underline; }
 .friend-thumb.play sg-pieces piece::after { font-size: 12.5cqi; letter-spacing: 0; }
 html[data-pieces="chess"] .friend-thumb.play sg-pieces piece:is(.king, .rook, .bishop, .gold, .silver, .knight, .lance, .pawn)::after { font-size: 12.4cqi; }
 html[data-pieces="chess"] .friend-thumb.play sg-pieces piece:is(.dragon, .horse, .promotedsilver, .promotedknight, .promotedlance, .tokin)::after { font-size: 10cqi; }
+html[data-pieces="hebrew"] .friend-thumb.play sg-pieces piece:is(.dragon, .horse)::after { font-size: 12.5cqi; }
 html[data-pieces="hebrew"] .friend-thumb.play sg-pieces piece:is(.bishop, .promotedsilver, .promotedknight, .promotedlance, .tokin)::after { font-size: 10cqi; }
 .friend-thumb.play piece { --arrows: none; filter: none; }
 .friend-waiting { display: inline-flex; align-items: baseline; gap: 8px; direction: rtl; font-weight: 600; color: var(--ink); }

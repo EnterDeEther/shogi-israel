@@ -138,6 +138,8 @@ const handPieces = (hand: { t: string; n: number }[], side: 'sente' | 'gote') =>
   .ph.crown svg { width: 0.85em; margin-bottom: -0.12em; }
   .ph svg { width: 1.05em; height: auto; fill: currentColor; }
   .pc.pro .ph, .pc.pro .pl, .pc.pro .pk, .pc.pro .pcs { color: var(--piece-seal); }
+  .pc.pro .ph { font-size: clamp(10px, 3.4vw, 15px); }
+  .pc.pro .ph.two { font-size: clamp(9px, 2.7vw, 12px); }
   .pl, .pk, .pcs { display: none; }
   .pcs { position: relative; z-index: 1; font: var(--fw-piece) clamp(12px, 4.2vw, 19px)/1 var(--f-chess), var(--f-piece); letter-spacing: -0.5px; unicode-bidi: isolate; }
   .pcs.sym { font-size: clamp(16px, 5.6vw, 25px); }
