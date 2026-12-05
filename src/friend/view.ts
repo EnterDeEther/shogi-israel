@@ -1,5 +1,5 @@
 // AGPL-3.0-or-later, like the rest of this site.
-import { el, icon, pieceSetSwitch } from '../learn/view';
+import { arrowsSwitch, el, icon, pieceSetSwitch } from '../learn/view';
 import { localMove } from '../lib/move-notation';
 import { copyText, downloadKif, kifFileName, LISHOGI_IMPORT_URL } from '../lib/kif';
 import { scrollWithin } from '../lib/scroll-within';
@@ -381,7 +381,8 @@ function menuBox(ctrl: FriendCtrl, go: Go, signedIn: boolean, phone: boolean): H
   }
   if (ctrl.menu === 'pieces') {
     return el('div', { class: 'game-menu game-pieces', role: 'group', 'aria-label': 'סימון הכלים' },
-      el('div', { class: 'pieces-switch' }, pieceSetSwitch(), tipEl('pieces')));
+      el('div', { class: 'pieces-switch' }, pieceSetSwitch(), tipEl('pieces')),
+      el('div', { class: 'pieces-switch arrows-switch' }, el('span', { class: 'small muted' }, 'חצים על הכלים'), arrowsSwitch()));
   }
   if (ctrl.menu === 'more') {
     const g = ctrl.game!;

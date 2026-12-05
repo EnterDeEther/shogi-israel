@@ -773,6 +773,14 @@ export function pieceSetSwitch(): HTMLElement {
   );
 }
 
+export function arrowsSwitch(): HTMLElement {
+  const on = document.documentElement.getAttribute('data-arrows') !== 'off';
+  return el('div', { class: 'seg', role: 'group', 'aria-label': i18n('il_pieceArrows') },
+    el('button', { type: 'button', 'data-arrows-set': 'on', 'aria-pressed': String(on) }, i18n('il_arrowsShown')),
+    el('button', { type: 'button', 'data-arrows-set': 'off', 'aria-pressed': String(!on) }, i18n('il_arrowsHidden')),
+  );
+}
+
 export function themeSwitch(): HTMLElement {
   const pref = document.documentElement.getAttribute('data-theme-pref') || 'auto';
   const opts: [string, string][] = [['auto', 'כמו המכשיר'], ['light', 'בהיר'], ['dark', 'כהה']];

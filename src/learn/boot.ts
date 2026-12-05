@@ -8,7 +8,7 @@ import { preloadSounds } from './sound';
 import { soundControls } from './sound-prefs';
 import { routeFromUrl } from './route';
 import { stageSlug } from './urls';
-import { el, icon, mount, pieceSetSwitch, render, themeSwitch } from './view';
+import { arrowsSwitch, el, icon, mount, pieceSetSwitch, render, themeSwitch } from './view';
 
 const slugFromPath = (): string | undefined => window.location.pathname.match(/^\/learn\/([^/]+)\/?$/)?.[1];
 
@@ -61,6 +61,10 @@ export function bootLearn(root: HTMLElement): LearnCtrl {
       el('fieldset', {},
         el('legend', {}, i18n('il_pieceSet')),
         pieceSetSwitch(),
+      ),
+      el('fieldset', {},
+        el('legend', {}, i18n('il_pieceArrows')),
+        arrowsSwitch(),
       ),
       el('fieldset', {},
         el('legend', {}, i18n('il_theme')),

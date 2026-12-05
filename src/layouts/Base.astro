@@ -108,6 +108,7 @@ const ld = noindex ? [] : structuredData(Astro.url.pathname, title, description)
             if (route === 'chess' || (!route && (localStorage.getItem('pieceSetHint') === 'chess' || root.getAttribute('data-pieces-default') === 'chess'))) pieces = 'chess';
           }
           if (pieces === 'chess' || pieces === 'letters' || pieces === 'kanji') root.setAttribute('data-pieces', pieces);
+          if (localStorage.getItem('pieceArrows') === 'off') root.setAttribute('data-arrows', 'off');
           if (localStorage.getItem('gender') === 'f') {
             root.setAttribute('data-gender', 'f');
             var fill = function () {
@@ -178,6 +179,22 @@ const ld = noindex ? [] : structuredData(Astro.url.pathname, title, description)
       document.addEventListener('pieces-changed', sync);
       for (const ev of ['progress-changed', 'progress-reset']) document.addEventListener(ev, refreshPieceSet);
       sync();
+    </script>
+    <script>
+      import { arrowsOn, chooseArrows } from '../lib/piece-arrows';
+      const syncArrows = () => {
+        const on = arrowsOn();
+        document.querySelectorAll<HTMLButtonElement>('[data-arrows-set]').forEach((b) => {
+          b.setAttribute('aria-pressed', String((b.dataset.arrowsSet === 'on') === on));
+        });
+      };
+      document.addEventListener('click', (e) => {
+        const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-arrows-set]');
+        if (!btn) return;
+        chooseArrows(btn.dataset.arrowsSet === 'on');
+      });
+      document.addEventListener('arrows-changed', syncArrows);
+      syncArrows();
     </script>
     <script>
       const root = document.documentElement;
