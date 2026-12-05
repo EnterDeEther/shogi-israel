@@ -486,3 +486,4 @@ html.app-locked .xp-toast, html.app-locked .tour-card, html.app-locked .tour-cat
 @media not ((hover: none) and (pointer: coarse)) {
   .touch-only { display: none !important; }
 }
+html[data-arrows="off"] :is(piece, .pc) { --arrows: none; }

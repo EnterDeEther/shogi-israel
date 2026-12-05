@@ -1,6 +1,6 @@
 // AGPL-3.0-or-later, like the rest of this site.
 import { localMove } from '../lib/move-notation';
-import { el, icon, nextInCourse, pieceSetSwitch } from '../learn/view';
+import { arrowsSwitch, el, icon, nextInCourse, pieceSetSwitch } from '../learn/view';
 import { shareButton } from '../lib/share-card';
 import { tipEl } from '../lib/info-tip-dom';
 import type { TipId } from '../lib/info-tips';
@@ -301,7 +301,8 @@ function replay(ctrl: PlayCtrl, go: (fn: () => void) => (e: Event) => void, phon
 function menuBox(ctrl: PlayCtrl, go: (fn: () => void) => (e: Event) => void, openSettings: () => void): HTMLElement | null {
   if (menu === 'pieces') {
     return el('div', { class: 'game-menu game-pieces', role: 'group', 'aria-label': 'סימון הכלים' },
-      el('div', { class: 'pieces-switch' }, pieceSetSwitch(), tipEl('pieces')));
+      el('div', { class: 'pieces-switch' }, pieceSetSwitch(), tipEl('pieces')),
+      el('div', { class: 'pieces-switch arrows-switch' }, el('span', { class: 'small muted' }, 'חצים על הכלים'), arrowsSwitch()));
   }
   if (menu === 'more') {
     const pick = (label: string, fid: string, fn: () => void) => el('button', { type: 'button', class: 'choice', 'data-fid': fid, onclick: go(fn) }, label);
