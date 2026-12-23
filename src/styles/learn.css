@@ -327,7 +327,7 @@ mark.learn-task {
 .learn__side-home .progress-bar .text { font-weight: 700; margin-bottom: 6px; }
 .learn__side-home .track { height: 10px; border-radius: 99px; background: var(--washi-2); border: 1px solid var(--rule); overflow: hidden; }
 .learn__side-home .bar { height: 100%; background: #3E7D37; transition: width 0.4s; }
-@media (min-width: 860px) { .learn__side-home { position: sticky; top: 20px; } }
+@media (min-width: 860px) { .learn__side-home { position: sticky; top: 20px; } .learn__side-home h1 { font-size: var(--fs-4xl); } }
 
 .learn__map .categ { margin: 0 0 32px; }
 .learn__map .categ > h2 { font-size: var(--h-section); margin: 0 0 12px; padding-bottom: 6px; border-bottom: 2px solid var(--ink); }

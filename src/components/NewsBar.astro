@@ -4,10 +4,10 @@ import { WEEK_LENGTH } from '../tsume/week';
 import { FACEBOOK_GROUP_URL, WHATSAPP_URL } from '../lib/nav';
 const tsume = import.meta.glob<{ default: unknown[] }>('../tsume/data/mate*.json', { eager: true });
 const weekCount = tsume[`../tsume/data/mate${WEEK_LENGTH}.json`]?.default.length ?? 0;
-interface Props { class?: string }
-const { class: cls } = Astro.props;
+interface Props { class?: string; weekTip?: boolean }
+const { class: cls, weekTip = true } = Astro.props;
 ---
-<section class:list={['news', cls]} data-news data-news-bar data-week-count={weekCount} data-whatsapp={WHATSAPP_URL} data-facebook={FACEBOOK_GROUP_URL} hidden aria-label="עדכונים באתר">
+<section class:list={['news', cls]} data-news data-news-bar data-week-count={weekTip ? weekCount : 0} data-whatsapp={WHATSAPP_URL} data-facebook={FACEBOOK_GROUP_URL} hidden aria-label="עדכונים באתר">
   <template data-news-kit>
     <span data-kind-icon="new"><Icon name="news-new" size={15} /></span>
     <span data-kind-icon="content"><Icon name="news-content" size={15} /></span>

@@ -13,7 +13,6 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
 >
   <div class="wrap watch" data-watch data-step="intro">
     <header class="watch__head">
-      <p class="eyebrow">משחק אחד · מהלך אחרי מהלך · בלי להכיר כלום</p>
       <h1>איך נראה משחק שוגי?</h1>
       <p class="lead watch__lead">בכל לחיצה על הכפתור שמתחת ללוח יופיע מהלך אחד, ונסביר מה קרה ולמה. שום דבר לא זז לבד.</p>
       <ol class="watch__phases" aria-label="שלבי המשחק">
@@ -24,7 +23,6 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
 
     <div class="watch__grid">
       <div class="watch__boardcol">
-        <div class="watch__tools"><span class="small muted" data-counter></span><PieceToggle tip /></div>
         <div class="learn watch__learn">
           <div class="learn__board" dir="ltr" tabindex="0" role="application" aria-roledescription="לוח שוגי" aria-label="לוח המשחק. חץ שמאלה: המהלך הבא. חץ ימינה: המהלך הקודם" data-board>
             <div class="learn__sgbox"><div class="learn__sg" data-sg></div></div>
@@ -35,6 +33,7 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
           <button type="button" class="btn btn-ghost" data-back disabled>אחורה</button>
           <button type="button" class="btn btn-ghost" data-reset hidden>מההתחלה</button>
         </div>
+        <div class="watch__tools"><span class="small muted" data-counter></span><PieceToggle tip /></div>
       </div>
 
       <div class="watch__side">
@@ -45,11 +44,11 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
           </div>
           <div class="box">
             <h2>איך מזהים כלי</h2>
-            <p>על כל כלי כתוב סימן שאומר מה הוא. המלך, למשל, נראה כך: <span class="pchip" data-p="K" role="img" aria-label="מלך"></span>. כלים נוספים נכיר בדרך. בכפתורים שמעל הלוח אפשר לבחור איך ייראו הסימנים.</p>
+            <p>על כל כלי כתוב סימן שאומר מה הוא. המלך, למשל, נראה כך: <span class="pchip" data-p="K" role="img" aria-label="מלך"></span>. כלים נוספים נכיר בדרך. בכפתורים שמתחת ללוח אפשר לבחור איך ייראו הסימנים: עברית, שחמט, אנגלית או קאנג׳י.</p>
           </div>
           <div class="box">
             <h2>שלושת שלבי המשחק</h2>
-            <p>בתחילת כל אחד משלבי המשחק נסביר מה קורה בו. בראש העמוד מסומן איפה אנחנו עכשיו.</p>
+            <p>פתיחה, אמצע המשחק וסוף המשחק. בתחילת כל שלב נסביר מה קורה בו, ובראש העמוד יסומן באיזה שלב אנחנו.</p>
           </div>
           <p class="small muted">כלים שהמשיב לוכד מופיעים מעל הלוח, ואלה שהפותח לוכד מתחתיו.</p>
         </div>
@@ -98,7 +97,7 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
   .watch__head { display: flex; flex-direction: column; gap: 12px; margin-bottom: 8px; }
   .watch__head h1 { margin: 0; font-size: var(--h-page); }
   .watch__lead { margin: 0; font-size: var(--fs-lg); line-height: 1.65; color: var(--ink-2); max-width: 36em; }
-  .watch:not([data-step="intro"]) .watch__lead { display: none; }
+  .watch:not([data-step="intro"]) .watch__lead, .watch[data-step="intro"] .watch__phases { display: none; }
 
   .watch__phases { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .watch__phases li { background: var(--washi-2); border-radius: 99px; padding: 6px 14px; font-weight: 700; font-size: 14px; color: var(--ink-2); }
@@ -111,9 +110,9 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
   .watch__grid { display: grid; gap: 16px 40px; grid-template-columns: minmax(0, 1fr); }
   @media (min-width: 900px) {
     .watch__grid { grid-template-columns: minmax(0, 520px) minmax(280px, 1fr); align-items: start; }
-    .watch__side { margin-top: 116px; }
+    .watch__side { margin-top: 64px; }
   }
-  .watch__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 8px; min-height: 44px; }
+  .watch__tools { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; margin-top: 12px; min-height: 44px; max-width: 520px; }
   .watch__learn { margin: 0; }
   .watch__learn .learn__board { padding-top: 64px; }
   .watch__nav { display: flex; flex-wrap: wrap; gap: var(--gap-btn); max-width: 520px; }
