@@ -2,19 +2,24 @@
 import Page from '../layouts/Page.astro';
 import { FAQ } from '../lib/shogi-faq';
 
+const [first, ...rest] = FAQ;
 const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>';
 ---
 <Page
   title="מה זה שוגי?"
   tabTitle="מה זה שוגי? השחמט היפני בקצרה"
-  eyebrow="⟦הכר|הכירי⟧ את השוגי"
   description="שוגי, או שחמט יפני: לוח 9 על 9, 20 כלים לכל צד, וכלי שלכדת עובר לצד שלך. תשובות קצרות בעברית: חוקים, הבדלים משחמט, איך מתחילים ואיפה משחקים בישראל."
 >
+  <section class="qa first" id={first.id} aria-labelledby={`${first.id}-h`}>
+    <h2 id={`${first.id}-h`} class="sr-only">{first.q}</h2>
+    <p set:html={first.a} />
+  </section>
+
   <nav class="toc" aria-label="השאלות בדף">
-    <ul>{FAQ.map((f) => <li><a href={`#${f.id}`}>{f.q}</a></li>)}</ul>
+    <ul>{rest.map((f) => <li><a href={`#${f.id}`}>{f.q}</a></li>)}</ul>
   </nav>
 
-  {FAQ.map((f) => (
+  {rest.map((f) => (
     <section class="qa" id={f.id} aria-labelledby={`${f.id}-h`}>
       <h2 id={`${f.id}-h`}>{f.q}</h2>
       <p set:html={f.a} />
@@ -28,19 +33,15 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
 </Page>
 
 <style>
-  .toc { margin: 8px 0 24px; }
-  .toc ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
-  nav.toc li { margin: 0; }
-  .toc a {
-    display: inline-block; padding: 5px 14px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface);
-    color: var(--ink); text-decoration: none; font-size: 15px; box-shadow: var(--shadow-1);
-    transition: border-color .15s ease, color .15s ease;
-  }
-  @media (hover: hover) and (pointer: fine) { .toc a:hover { border-color: var(--seal); color: var(--seal); } }
-  .qa {
-    margin: 0 0 16px; padding: 16px 20px 8px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-card);
-    box-shadow: var(--shadow-1); scroll-margin-top: 84px;
-  }
+  .toc { margin: 4px 0 0; padding: 10px 0 14px; border-top: 1px solid var(--rule); }
+  .toc ul { list-style: none; padding: 0; margin: 0; }
+  nav.toc li { margin: 0; break-inside: avoid; }
+  .toc a { display: block; padding: 7px 0; color: var(--ink); line-height: 1.5; text-decoration: underline; text-decoration-color: var(--rule-strong, var(--muted)); text-underline-offset: 4px; }
+  @media (hover: hover) and (pointer: fine) { .toc a:hover { color: var(--seal); text-decoration-color: currentColor; } }
+  @media (min-width: 700px) { .toc ul { columns: 2; column-gap: 40px; } }
+  .qa { margin: 0; padding: 20px 0 4px; border-top: 1px solid var(--rule); scroll-margin-top: 84px; }
+  .qa.first { border-top: 0; padding-top: 0; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   section.qa :global(h2) { margin: 0 0 6px; font-size: var(--h-box); }
   .cta { display: flex; flex-wrap: wrap; gap: var(--gap-btn); margin: 32px 0 8px; }
 </style>
