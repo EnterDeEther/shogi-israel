@@ -29,7 +29,7 @@ if (hasCourse) Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update
 
   <div class="home">
     <HomeStory first={first} />
-    <NewsBar class="wrap" />
+    <NewsBar class="wrap" weekTip={false} />
     <HomeFaq />
     {hasCourse && <LearnerHome weekCount={weekCount} accounts={accountsOn} />}
   </div>
