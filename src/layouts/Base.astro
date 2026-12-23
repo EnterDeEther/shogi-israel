@@ -14,6 +14,8 @@ import { pageExists } from '../lib/live';
 import { ogImageFor, structuredData, ldJson } from '../lib/seo';
 import { accountsEnabled, AUTH_STORAGE_KEY } from '../lib/account-config';
 import { APP_GATE } from '../lib/app-lock';
+import { SITEMAP_FOLD } from '../lib/sitemap-fold';
+import { createHash } from 'node:crypto';
 import krazaBlack from '../fonts/kraza-black.woff2?url';
 
 import.meta.glob('../fonts/private/ziv.css', { eager: true });
@@ -33,6 +35,7 @@ const fullTitle = title === 'שוגי ישראל' ? 'שוגי ישראל · שו
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogUrl = new URL(ogImage, Astro.site);
 const ld = noindex ? [] : structuredData(Astro.url.pathname, title, description);
+Astro.csp?.insertScriptHash(`sha256-${createHash('sha256').update(SITEMAP_FOLD).digest('base64')}`);
 ---
 <!doctype html>
 <html lang="he" dir="rtl" data-pieces="hebrew" data-pieces-default={piecesDefault}>

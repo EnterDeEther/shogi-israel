@@ -1,6 +1,7 @@
 ---
 import { CONTACT_EMAIL, isSection, liveNav } from '../lib/nav';
 import { TOUR_URL } from '../lib/tour';
+import { SITEMAP_FOLD } from '../lib/sitemap-fold';
 import Icon from './Icon.astro';
 
 const year = new Date().getFullYear();
@@ -10,14 +11,14 @@ const solos = items.filter((i) => !isSection(i));
 ---
 <footer class="site-footer">
   <div class="wrap inner">
-    <nav aria-label="מפת האתר" class="sitemap">
+    <nav aria-label="מפת האתר" class="sitemap" data-sitemap>
       {sections.map((s) => (
-        <div>
-          <h2>{s.label}</h2>
+        <details open>
+          <summary><h2>{s.label}</h2></summary>
           <ul>{s.links.map((l) => <li><a href={l.href} rel={l.external ? 'noopener' : undefined}>{s.tour === 'community' && l.icon && <Icon name={l.icon} size={17} class="fi" />}{l.label}</a></li>)}</ul>
-        </div>
+        </details>
       ))}
-      <div>
+      <div class="more">
         <h2>עוד</h2>
         <ul>{solos.map((l) => <li><a href={l.href} rel={l.external ? 'noopener' : undefined}>{l.label}</a></li>)}</ul>
         <ul class="fine">
@@ -30,6 +31,7 @@ const solos = items.filter((i) => !isSection(i));
         </ul>
       </div>
     </nav>
+    <script is:inline set:html={SITEMAP_FOLD}></script>
     <p class="small muted">
       <span class="gm">הטקסטים מנוסחים בלשון זכר מטעמי נוחות אך פונים לשני המינים. <button type="button" class="link" data-gender-set="f">לעבור ללשון נקבה</button></span>
       <span class="gf">האתר פונה אלייך בלשון נקבה. <button type="button" class="link" data-gender-set="m">לעבור ללשון זכר</button></span>
@@ -74,7 +76,21 @@ const solos = items.filter((i) => !isSection(i));
   .site-footer { margin-top: 72px; border-top: 1px solid var(--rule); padding: 32px 0 40px; }
   .inner { display: flex; flex-direction: column; gap: 12px; }
   .sitemap { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; padding-bottom: 24px; margin-bottom: 12px; border-bottom: 1px solid var(--rule); }
+  .sitemap summary { list-style: none; pointer-events: none; }
+  .sitemap summary::-webkit-details-marker { display: none; }
   .sitemap h2 { font-family: inherit; font-size: var(--fs-xs); font-weight: 800; line-height: var(--lh-small); color: var(--muted); margin: 0 0 6px; }
+  @media (max-width: 699.98px) {
+    .sitemap { display: block; padding-bottom: 0; border-bottom: 0; }
+    .sitemap details { border-bottom: 1px solid var(--rule); }
+    .sitemap summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; cursor: pointer; pointer-events: auto; }
+    .sitemap summary::after { content: '+'; font-size: var(--fs-xl); line-height: 1; color: var(--muted); }
+    .sitemap details[open] summary::after { content: '−'; }
+    .sitemap summary h2 { font-size: var(--fs-md); color: var(--ink); margin: 0; }
+    .sitemap details > ul { padding-bottom: 12px; }
+    .sitemap .more { padding-top: 12px; }
+    .sitemap .more h2 { display: none; }
+    .sitemap .more .fine { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; }
+  }
   .sitemap ul { list-style: none; margin: 0; padding: 0; }
   .sitemap a { color: var(--ink); text-decoration: none; min-height: 32px; padding: 4px 0; line-height: 1.3; display: inline-flex; align-items: center; }
   .sitemap a:hover { color: var(--seal); text-decoration: underline; }
