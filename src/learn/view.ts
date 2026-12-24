@@ -8,6 +8,7 @@ import type { CourseLevel, Stage } from './interfaces';
 import { ownMoves } from './level';
 import { READ_MORE } from './read-more';
 import { chessNote, hasChessText, isChessRoute, setRoute, stageText } from './route';
+import { boardThumb } from './thumb';
 import { stageUrl } from './urls';
 import { average } from './util';
 import { courseNext } from '../lib/next-step';
@@ -108,22 +109,18 @@ const pieceStages: Record<string, string> = {
   king: 'king', gold: 'gold', silver: 'silver', knight: 'knight',
   lance: 'lance', bishop: 'bishop', rook: 'rook', pawn: 'pawn',
 };
-const sealStages: Record<string, string> = {
-  introduction: '始', capture: '取', drop: '打', protection: '守', check1: '手',
-  outOfCheck: '逃', checkmate1: '詰', setup: '並', repetition: '千', value: '価',
-  staticRook: '居', rangingRook: '振',
-  fourthFileRook: '四', centralRook: '中', thirdFileRook: '三', yagura: '矢', bishopExchange: '角', ishida: '石',
-  quickIshida: '罠', opposingRook: '向', doubleRangingRook: '相', sidePawn: '横', twistingRook: '捻',
-  rangingCastles: '美', staticCastles: '舟', primitiveClimbingSilver: '棒', climbingSilverVsRanging: '急', sittingSilver: '腰',
-  chainedSilver: '鎌', bishopClimbingSilver: '登', rapidSilver: '早', bishopSittingSilver: '掛', spearingSparrow: '雀', whatIf: '誤',
-};
-export function stageImg(key: string): HTMLElement {
-  const role = pieceStages[key];
+export function stageImg(stage: Stage): HTMLElement {
+  const role = pieceStages[stage.key];
   if (role) return el('span', { class: 'stage-img piece-img', 'aria-hidden': 'true' }, el('piece', { class: `${role} sente` }));
-  return el('span', { class: 'stage-img seal-img', 'aria-hidden': 'true', lang: 'ja' }, sealStages[key] ?? '将');
+  return el('span', { class: 'stage-img board-img', 'aria-hidden': 'true' }, boardThumb(stage));
 }
 const levelScores = (ctrl: LearnCtrl, s: Stage) => ctrl.progress.get(s.key).slice(0, s.levels.length);
 const sealImg = (ch: string) => el('span', { class: 'stage-img seal-img', 'aria-hidden': 'true', lang: 'ja' }, ch);
+function iconImg(name: keyof typeof ICONS): HTMLElement {
+  const s = el('span', { class: 'stage-img icon-img', 'aria-hidden': 'true' });
+  s.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICONS[name]}</svg>`;
+  return s;
+}
 
 function stageStatuses(ctrl: LearnCtrl): Map<string, 'done' | 'ongoing' | 'future'> {
   const out = new Map<string, 'done' | 'ongoing' | 'future'>();
@@ -245,9 +242,9 @@ function renderHome(ctrl: LearnCtrl, _root: HTMLElement, q: Q, go: Go, stageLink
     return el('span', { class: `ribbon ${status}` }, content);
   };
 
-  const whatNext = (href: string, seal: string, title: string, subtitle: string) =>
-    el('a', { href, class: 'stage ongoing', rel: href.startsWith('http') ? 'noopener' : undefined },
-      sealImg(seal), el('span', { class: 'text' }, el('h3', {}, title), el('span', { class: 'subtitle' }, subtitle)));
+  const whatNext = (href: string, pic: keyof typeof ICONS, title: string, subtitle: string) =>
+    el('a', { href, class: 'stage box-card ongoing', rel: href.startsWith('http') ? 'noopener' : undefined },
+      iconImg(pic), el('span', { class: 'text' }, el('h3', {}, title), el('span', { class: 'subtitle' }, subtitle)));
 
   q('[data-map]').replaceChildren(
     ...categories.flatMap((c, i) => [
@@ -261,9 +258,9 @@ function renderHome(ctrl: LearnCtrl, _root: HTMLElement, q: Q, go: Go, stageLink
           ...c.stages.map((s) => {
             const status = statuses.get(s.key)!;
             const res = levelScores(ctrl, s).filter((x) => x > 0);
-            const a = stageLink(s, `stage ${status}`,
+            const a = stageLink(s, `stage box-card ${status}`,
               ribbon(s, status),
-              stageImg(s.key),
+              stageImg(s),
               el('span', { class: 'text' },
                 el('h3', {}, s.title),
                 el('span', { class: 'subtitle' }, s.subtitle),
@@ -278,24 +275,24 @@ function renderHome(ctrl: LearnCtrl, _root: HTMLElement, q: Q, go: Go, stageLink
       el('h2', { id: 'cat-next' }, i18n('whatNext')),
       el('p', {}, i18n('youKnowHowToPlayShogi')),
       el('div', { class: 'categ_stages' },
-        ...whatNextLinks(_root.dataset).map(([href, seal, title, sub]) => whatNext(href, seal, i18n(title), i18n(sub))),
+        ...whatNextLinks(_root.dataset).map(([href, pic, title, sub]) => whatNext(href, pic, i18n(title), i18n(sub))),
       ),
     ),
   );
 }
 
-function whatNextLinks(has: DOMStringMap): [href: string, seal: string, title: string, subtitle: string][] {
+function whatNextLinks(has: DOMStringMap): [href: string, pic: keyof typeof ICONS, title: string, subtitle: string][] {
   const on = (k: string) => has[k] !== undefined;
   return [
-    ['/rules/', '書', 'il_rulesCourse', 'il_rulesCourseSub'],
-    ...(on('hasTsume') ? [['/tsume/', '詰', 'il_tsume', 'il_tsumeSub'] as [string, string, string, string]] : []),
+    ['/rules/', 'rules', 'il_rulesCourse', 'il_rulesCourseSub'],
+    ...(on('hasTsume') ? [['/tsume/', 'king', 'il_tsume', 'il_tsumeSub'] as [string, keyof typeof ICONS, string, string]] : []),
     on('hasPlay')
-      ? ['/play/', '機', 'playMachine', 'il_playMachineHere']
-      : ['https://lishogi.org/#ai', '機', 'playMachine', 'testYourSkillsWithTheComputer'],
+      ? ['/play/', 'cpu', 'playMachine', 'il_playMachineHere']
+      : ['https://lishogi.org/#ai', 'cpu', 'playMachine', 'testYourSkillsWithTheComputer'],
     on('hasAccount')
-      ? ['/account/?mode=signup', '登', 'register', 'il_getAShogiIsraelAccount']
-      : ['https://lishogi.org/signup', '登', 'register', 'getAFreeLishogiAccount'],
-    [on('hasLishogiGuide') ? '/lishogi/' : 'https://lishogi.org/team/---shogi-israel', '対', 'playPeople', 'il_opponentsOnLishogi'],
+      ? ['/account/?mode=signup', 'account', 'register', 'il_getAShogiIsraelAccount']
+      : ['https://lishogi.org/signup', 'account', 'register', 'getAFreeLishogiAccount'],
+    [on('hasLishogiGuide') ? '/lishogi/' : 'https://lishogi.org/team/---shogi-israel', 'online', 'playPeople', 'il_opponentsOnLishogi'],
   ];
 }
 
@@ -325,7 +322,7 @@ function renderLesson(ctrl: LearnCtrl, root: HTMLElement, q: Q, go: Go, stageLin
           open && el('ul', { class: 'categ_stages' },
             ...c.stages.map((s) => {
               const st = s.key === stage.key ? 'active' : statuses.get(s.key) === 'done' ? 'done' : 'future';
-              const a = stageLink(s, `stage ${st}`, stageImg(s.key), el('span', {}, s.title));
+              const a = stageLink(s, `stage ${st}`, stageImg(s), el('span', {}, s.title));
               if (st === 'active') a.setAttribute('aria-current', 'page');
               if (st === 'done') a.append(el('span', { class: 'sr-only' }, ` · ${i18n('il_done')}`));
               return el('li', {}, a);
@@ -347,7 +344,7 @@ function renderLesson(ctrl: LearnCtrl, root: HTMLElement, q: Q, go: Go, stageLin
     const start = go(() => { vm.stageState = 'running'; });
     overlay.replaceChildren(
       el('div', { class: 'screen', role: 'dialog', 'aria-labelledby': 'learn-ov-title' },
-        stageImg(stage.key),
+        stageImg(stage),
         el('p', { class: 'eyebrow' }, i18nFormat('stageX', stage.id)),
         el('h2', { id: 'learn-ov-title' }, stage.title),
         phaseChip(phaseOf(vm.category.key, stage.key), true),
