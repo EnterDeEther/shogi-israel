@@ -21,7 +21,6 @@ const timeline = [
 ---
 <Page
   title="ההיסטוריה של השוגי"
-  eyebrow="⟦הכר|הכירי⟧ את השוגי"
   description="איך משחק הודי עתיק הפך לשוגי: הכלים מ־1058, הפיל השיכור שנעלם, אלופי השוגון, האבו ופוג׳יי, והמחשב שניצח את המייג׳ין. ציר זמן קצר ומקורות לכל עובדה."
 >
   <p class="lead">לשוגי יש יותר מ־950 שנות היסטוריה ביפן. הוא התחיל כבן דוד של השחמט, ובדרך קיבל רעיון אחד שהפך אותו למשחק שונה מכל קרוביו: כלי שלכדת חוזר ללוח בצד שלך.</p>
@@ -86,11 +85,11 @@ const timeline = [
 
   <h2 id="champions">האלופים של הדור</h2>
   <div class="cards">
-    <article>
+    <article class="box-note">
       <h3>האבו יושיהרו</h3>
       <p>הפך למקצוען ב־1985, בגיל 15. בין פברואר ליולי 1996 החזיק בכל שבעת התארים הגדולים של אז בבת אחת, ראשון בהיסטוריה. זכה ב־99 תארים גדולים, וב־2018 קיבל את פרס הכבוד של ראש ממשלת יפן.</p>
     </article>
-    <article>
+    <article class="box-note">
       <h3>פוג׳יי סוטה</h3>
       <p>הפך למקצוען ב־2016, בגיל 14, הצעיר אי פעם. היה גם המייג׳ין הצעיר ביותר, ובאוקטובר 2023 הפך לשחקן הראשון שמחזיק בכל שמונת התארים בבת אחת.</p>
     </article>
@@ -165,7 +164,7 @@ const timeline = [
 
   .cards { display: grid; gap: 12px; margin: 0 0 16px; }
   @media (min-width: 640px) { .cards { grid-template-columns: 1fr 1fr; } }
-  .cards article { background: var(--washi-2); border: 1px solid var(--rule); border-radius: var(--r-card); padding: 12px 16px 4px; }
+  .cards article { padding: 12px 16px 4px; }
   .cards h3 { margin: 0 0 6px; font-size: var(--h-card); color: var(--ink); }
 
   :global(.prose) .steps { list-style: none; padding: 0; margin: 0 0 16px; border-top: 1px solid var(--rule); }

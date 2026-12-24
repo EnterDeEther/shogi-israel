@@ -185,20 +185,20 @@ const crown = '<svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 3.2 5.6 7
   </div>
   <div class="choose">
     {hasTry && (
-      <a class="pick main rv" href="/try/">
+      <a class="pick box-card main rv" href="/try/">
         <h3>⟦צפה|צפי⟧ במשחק אחד<Fragment set:html={arrow} /></h3>
         <p>משחק שלם של {FIRST_GAME.length} מהלכים. ⟦אתה לוחץ|את לוחצת⟧, ואנחנו מסבירים כל מהלך. בלי הרשמה, ושום דבר לא זז לבד.</p>
         <span class="go">הצעד הראשון</span>
       </a>
     )}
     {hasChess && (
-      <a class="pick rv" href="/chess/">
+      <a class="pick box-card rv" href="/chess/">
         <h3>⟦משחק|משחקת⟧ שחמט?<Fragment set:html={arrow} /></h3>
         <p>דף שמראה מה כבר מוכר לך ומה חדש, ומסלול שמתחיל משם.</p>
       </a>
     )}
     {hasCourse && (
-      <a class="pick rv" href="/course/">
+      <a class="pick box-card rv" href="/course/">
         <h3>רוצה סדר לימוד?<Fragment set:html={arrow} /></h3>
         <p>מסלול לימוד אישי: עונים על שתי שאלות קצרות ומקבלים סדר ברור, מהחוקים ועד בעיות מט.</p>
       </a>
@@ -208,7 +208,7 @@ const crown = '<svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 3.2 5.6 7
 </section>
 
 <section class="scene wrap after" data-newcomer aria-labelledby="story-us-h">
-  <div class="comm rv">
+  <div class="comm box-note rv">
     <h2 id="story-us-h">איזה כיף ⟦שאתה|שאת⟧ פה</h2>
     <p>אני דין, והאתר הזה הוא פרויקט שאני עושה מאהבה. גיליתי את השוגי דרך אנימה, והתחלתי ללמוד מסרטונים ביוטיוב. שיחקתי המון מול המחשב והפסדתי הרבה פעמים, עד שהבנתי: המחשב לא מחליף משחק מול אדם אחר. חיפשתי מקום בארץ שבו אוכל לשחק עם אחרים, לא מצאתי, אז החלטתי לבנות אותו.</p>
     <p>הקהילה קטנה, והיא גדלה כל יום. ⟦בוא תצטרף|בואי תצטרפי⟧ אליי, ונבנה ביחד תרבות שוגי בארץ :)</p>
@@ -674,11 +674,9 @@ const crown = '<svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 3.2 5.6 7
   @media (min-width: 900px) { .phases { grid-template-columns: repeat(3, minmax(0, 1fr)); } .phase { grid-template-columns: 1fr; } }
 
   .choose { display: grid; gap: 12px; margin-top: 16px; }
-  .pick { display: grid; gap: 6px; align-content: start; padding: 20px; border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow-1); color: var(--ink); text-decoration: none; border: 1px solid var(--rule); transition: box-shadow .2s ease, border-color .15s ease; }
-  .pick:hover { box-shadow: var(--shadow-2); border-color: color-mix(in srgb, var(--seal) 30%, var(--rule)); }
+  .pick { display: grid; gap: 6px; align-content: start; padding: 20px; }
   .pick h3 { margin: 0; font-size: var(--h-card); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
   .pick p { margin: 0; color: var(--ink-2); line-height: 1.55; }
-  .pick.main { background: var(--ink); color: var(--washi); border-color: var(--ink); }
   .pick.main p { color: color-mix(in srgb, var(--washi) 82%, transparent); }
   .go { font-weight: 800; color: var(--seal); }
   .pick.main .go { color: color-mix(in srgb, var(--seal) 45%, var(--washi)); }
@@ -687,7 +685,7 @@ const crown = '<svg viewBox="0 0 20 12" aria-hidden="true"><path d="M1 3.2 5.6 7
   .or-line a { padding: 10px 0; }
   @media (min-width: 900px) { .choose { grid-template-columns: 1.3fr 1fr 1fr; } }
 
-  .comm { display: grid; gap: 12px; padding: 24px; border-radius: var(--r-card); background: var(--washi-2); box-shadow: var(--shadow-1); max-width: 760px; }
+  .comm { display: grid; gap: 12px; padding: 24px; max-width: 760px; }
   .comm h2 { font-size: var(--h-section); }
   .comm p { margin: 0; color: var(--ink-2); line-height: 1.65; }
   .chips { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }

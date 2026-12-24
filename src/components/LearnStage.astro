@@ -44,7 +44,7 @@ const inline = (text: string) =>
   <noscript><p>השיעור האינטראקטיבי לא נטען בדפדפן הזה. אפשר ללמוד את החוקים ב<a href="/rules/">שיעורים הכתובים</a>.</p></noscript>
 </section>
 {current && (
-  <details class="stage-about">
+  <details class="stage-about box-card">
     <summary>על השלב הזה</summary>
     <p class="stage-sub" set:html={rich(current.subtitle)} />
     <p set:html={rich(current.intro)} />
@@ -76,7 +76,7 @@ const inline = (text: string) =>
 
 <style>
   .learn-credit { margin: 4px 0 0; max-width: 680px; line-height: 1.6; }
-  .stage-about { margin: 16px 0 0; max-width: 680px; padding: 0 20px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-card); box-shadow: var(--shadow-1); }
+  .stage-about { margin: 16px 0 0; max-width: 680px; padding: 0 20px; }
   .stage-about summary { cursor: pointer; padding: 12px 0; font-weight: 500; color: var(--ink-2); font-size: 15px; }
   .stage-about[open] summary { border-bottom: 1px solid var(--rule); }
   .stage-about p, .stage-about li { color: var(--ink-2); line-height: var(--lh-body); }

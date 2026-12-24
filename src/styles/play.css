@@ -62,7 +62,7 @@
   font: 700 16px/1.2 var(--f-body); cursor: pointer;
 }
 .setup-field .choice:hover { border-color: var(--ink); }
-.setup-field .choice[aria-pressed="true"] { border-color: var(--seal); background: var(--seal); color: var(--on-seal); }
+.setup-field .choice[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--washi); }
 .setup-field .choice .sub { font-size: 12px; font-weight: 500; opacity: 0.85; }
 .setup-field.levels .choices { display: grid; grid-template-columns: repeat(5, 1fr); }
 .setup-field.clocks .choice { font-size: 14px; flex-basis: 40%; }
@@ -199,14 +199,14 @@
   border: 1.5px solid var(--rule); border-radius: var(--r-btn); background: var(--washi); color: var(--ink);
   font: 700 16px/1.2 var(--f-body); cursor: pointer;
 }
-.mode-pick .mode[aria-pressed="true"] { background: var(--seal); border-color: var(--seal); color: var(--on-seal); }
+.mode-pick .mode[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--washi); }
 .mode-pick .mode .sub { font-size: 12px; font-weight: 500; opacity: 0.85; }
 .mode-pick .mode:disabled { opacity: 0.4; cursor: default; }
 .inapp-note { display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 0 0 16px; padding: 12px; border: 1px solid var(--seal); border-radius: var(--r-btn); background: var(--washi); }
 .play__overlay .inapp-note p { margin: 0; font-size: var(--fs-xs); color: var(--ink); line-height: var(--lh-small); }
 .play__overlay .inapp-note .small { font-size: 13.5px; }
 .inapp-note .btn { min-width: 200px; }
-.local-how { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; padding: 12px; text-align: start; border: 1px solid var(--rule); border-radius: var(--r-btn); background: var(--washi); }
+.local-how { display: flex; align-items: center; gap: 12px; margin: 0 0 16px; text-align: start; }
 .play__overlay .local-how p { margin: 0; font-size: var(--fs-xs); line-height: var(--lh-small); color: var(--ink); }
 .mini-board { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; color: var(--muted); }
 .mini-board i {

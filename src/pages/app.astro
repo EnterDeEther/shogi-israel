@@ -34,7 +34,7 @@ import { APP_TOUR_URL } from '../lib/tour';
       </div>
     )}
 
-    <aside class="push-offer" data-push-offer hidden aria-labelledby="push-offer-h">
+    <aside class="push-offer box-note" data-push-offer hidden aria-labelledby="push-offer-h">
       <span class="ico"><Icon name="bell" size={26} /></span>
       <div>
         <h2 id="push-offer-h">שנזכיר לך?</h2>
@@ -47,19 +47,19 @@ import { APP_TOUR_URL } from '../lib/tour';
     </aside>
 
     <nav class="big" aria-label="מה עושים עכשיו">
-      <a class="tile main" href="/course/" data-app-course data-tour="app-course">
+      <a class="tile box-card main" href="/course/" data-app-course data-tour="app-course">
         <span class="ico"><Icon name="course" size={30} /></span>
         <span class="t" data-t>מסלול לימוד אישי</span>
         <span class="h" data-h>מאיפה מתחילים, ומה הצעד הבא</span>
       </a>
-      <a class="tile" href="/play/?new" data-app-play data-tour="app-play">
+      <a class="tile box-card" href="/play/?new" data-app-play data-tour="app-play">
         <span class="ico"><Icon name="cpu" size={30} /><span class="dot" data-app-dot hidden></span></span>
         <span class="t" data-t>משחק נגד המחשב</span>
         <span class="h" data-h>עשר רמות, ישר בדפדפן</span>
       </a>
       <a class="newgame small" href="/play/?new" data-app-new hidden>או משחק חדש</a>
 
-      <details class="tile settings" id="settings" data-tour="app-settings">
+      <details class="tile box-card settings" id="settings" data-tour="app-settings">
         <summary>
           <span class="ico"><Icon name="settings" size={30} /></span>
           <span class="t">הגדרות</span>
@@ -78,10 +78,10 @@ import { APP_TOUR_URL } from '../lib/tour';
         </div>
       </details>
     </nav>
-    <a class="row-link" href="/friend/"><Icon name="friend" size={22} /><span>משחק עם חבר</span><span class="small muted">שולחים קישור ומשחקים</span></a>
-    <a class="row-link" href="/what-is-shogi/" data-faq-open><Icon name="question" size={22} /><span>שאלות נפוצות</span><span class="small muted">חוקים, שחמט, איפה משחקים</span></a>
+    <a class="row-link box-card" href="/friend/"><Icon name="friend" size={22} /><span>משחק עם חבר</span><span class="small muted">שולחים קישור ומשחקים</span></a>
+    <a class="row-link box-card" href="/what-is-shogi/" data-faq-open><Icon name="question" size={22} /><span>שאלות נפוצות</span><span class="small muted">חוקים, שחמט, איפה משחקים</span></a>
 
-    <section class="install" id="install" data-app-install hidden aria-labelledby="install-h">
+    <section class="install box-note" id="install" data-app-install hidden aria-labelledby="install-h">
       <h2 id="install-h">שוגי ישראל במסך הבית</h2>
       <p class="muted">סמל אחד במסך הבית שפותח ישר את הדף הזה, בלי שורת כתובת. בחינם, עם חשבון, בלי חנות אפליקציות.</p>
 
@@ -250,7 +250,7 @@ import { APP_TOUR_URL } from '../lib/tour';
   .rank { margin: 4px 0 0; }
   .rank a { color: var(--ink-2); }
 
-  .acct { margin: 0 0 16px; padding: 16px; border: 1px solid var(--rule); border-radius: var(--r-card); }
+  .acct { margin: 0 0 16px; padding: 0 0 16px; border-bottom: 1px solid var(--rule); }
   .acct p { margin: 0 0 12px; }
   .acct-btns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap-btn); }
   .acct-btns .btn { justify-content: center; min-height: var(--btn-md); font-size: var(--fs-md); padding: 0 12px; }
@@ -258,25 +258,20 @@ import { APP_TOUR_URL } from '../lib/tour';
   .big { display: flex; flex-direction: column; gap: 12px; }
   .tile {
     display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 16px; row-gap: 2px;
-    min-height: 104px; padding: 16px 20px; border-radius: var(--r-card); color: var(--ink); text-decoration: none;
-    background: var(--surface); border: 1px solid var(--glass-edge); box-shadow: var(--shadow-1);
-    -webkit-tap-highlight-color: transparent; transition: transform .16s var(--ease-out), box-shadow .15s ease;
+    min-height: 104px; padding: 16px 20px;
   }
   a.tile:active, .settings summary:active { transform: scale(0.97); }
   .tile .ico {
-    grid-row: span 2; position: relative; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px;
-    background: color-mix(in srgb, var(--seal) 12%, transparent); color: var(--seal);
+    grid-row: span 2; position: relative; display: grid; place-items: center; width: 36px; height: 36px; color: var(--seal);
   }
   .tile .t { font-size: var(--fs-xl); font-weight: 800; line-height: 1.25; }
   .tile .h { font-size: 15px; color: var(--muted); line-height: 1.35; }
-  .tile.main { background: var(--ink); color: var(--washi); border-color: transparent; box-shadow: var(--shadow-2); }
-  .tile.main .ico { background: var(--seal); color: var(--on-seal); }
+  .tile.main .ico { color: var(--washi); }
   .tile.main .h { color: color-mix(in srgb, var(--washi) 75%, transparent); }
   .dot { position: absolute; top: 6px; inset-inline-start: 6px; width: 11px; height: 11px; border-radius: 50%; background: var(--seal); box-shadow: 0 0 0 2px var(--surface); }
   .dot[hidden] { display: none; }
   .newgame { align-self: flex-start; margin: -4px 4px 0; color: var(--ink-2); }
   .newgame[hidden] { display: none; }
-  @media (hover: hover) and (pointer: fine) { a.tile:hover, .settings summary:hover { box-shadow: var(--shadow-2); } }
 
   .settings { display: block; padding: 0; scroll-margin-top: 80px; }
   .settings summary {
@@ -295,17 +290,16 @@ import { APP_TOUR_URL } from '../lib/tour';
 
   .push-offer {
     display: grid; grid-template-columns: auto 1fr; gap: 12px; align-items: start; margin: 0 0 16px; padding: 16px;
-    border-radius: 20px; background: var(--surface); border: 1.5px solid var(--seal); box-shadow: var(--shadow-1);
   }
   .push-offer[hidden] { display: none; }
-  .push-offer .ico { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 14px; background: color-mix(in srgb, var(--seal) 12%, transparent); color: var(--seal); }
+  .push-offer .ico { display: grid; place-items: center; color: var(--seal); }
   .push-offer h2 { margin: 0 0 6px; font-size: var(--h-box); }
   .push-offer p { margin: 0 0 12px; line-height: 1.5; }
   .offer-btns { display: flex; flex-wrap: wrap; gap: 8px; }
   .offer-btns .btn { min-height: var(--btn-sm); font-size: var(--fs-sm); padding: 0 14px; border-radius: var(--r-btn-sm); }
   .push-row-wrap { scroll-margin-top: 80px; }
 
-  .install { margin-top: 32px; padding: 16px 20px; border-radius: var(--r-card); border: 1.5px dashed var(--rule); scroll-margin-top: 80px; }
+  .install { margin-top: 32px; padding: 16px 20px; scroll-margin-top: 80px; }
   .install h2 { margin: 0 0 6px; font-size: var(--h-box); }
   .install > p { margin: 0 0 16px; }
   .install .btn { width: 100%; justify-content: center; gap: 10px; }
@@ -325,9 +319,9 @@ import { APP_TOUR_URL } from '../lib/tour';
   }
   .steps .k img { border-radius: 5px; }
   [data-way][hidden] { display: none; }
-  .install:target { border-color: var(--seal); }
+  .install:target { box-shadow: inset 0 0 0 1.5px var(--seal); }
   .more { margin-top: 24px; text-align: center; }
-  .row-link { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 52px; margin-top: 12px; padding: 12px 16px; border-radius: var(--r-card); background: var(--surface); box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink); font-weight: 700; text-decoration: none; }
+  .row-link { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; min-height: 52px; margin-top: 12px; padding: 12px 16px; font-weight: 700; }
   .row-link :global(.icon) { color: var(--seal); }
   .row-link .small { font-weight: 400; }
   @media (prefers-reduced-motion: reduce) { a.tile:active, .settings summary:active { transform: none; } }

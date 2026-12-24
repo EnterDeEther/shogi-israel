@@ -242,6 +242,19 @@ img, svg { max-width: 100%; }
 .muted { color: var(--muted); }
 .small { font-size: var(--fs-xs); line-height: var(--lh-small); }
 
+.box-card {
+  background: var(--surface); color: var(--ink); text-decoration: none;
+  border: 1px solid var(--rule); border-radius: var(--r-card); box-shadow: var(--shadow-1);
+  transition: box-shadow .2s var(--ease-out), border-color .15s ease, transform .2s var(--ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.box-card:hover { color: var(--ink); border-color: var(--ink); }
+@media (hover: hover) and (pointer: fine) { .box-card:hover { box-shadow: var(--shadow-2); } }
+.box-card.main { background: var(--ink); color: var(--washi); border-color: var(--ink); }
+.box-card.main:hover { color: var(--washi); }
+.box-task { border: 1.5px solid var(--ink); border-radius: var(--r-card); }
+.box-note { background: var(--washi-2); border-radius: var(--r-card); }
+
 .seal {
   width: 34px; height: 34px; flex-shrink: 0;
   background: var(--seal); color: var(--on-seal); border-radius: 4px;

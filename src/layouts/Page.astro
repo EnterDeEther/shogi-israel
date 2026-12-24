@@ -1,11 +1,10 @@
 ---
 import Base from './Base.astro';
-interface Props { title: string; description: string; eyebrow?: string; updated?: string; piecesDefault?: 'chess'; tabTitle?: string }
-const { title, description, eyebrow, updated, piecesDefault, tabTitle } = Astro.props;
+interface Props { title: string; description: string; updated?: string; piecesDefault?: 'chess'; tabTitle?: string }
+const { title, description, updated, piecesDefault, tabTitle } = Astro.props;
 ---
 <Base title={title} description={description} piecesDefault={piecesDefault} tabTitle={tabTitle}>
   <div class="wrap page">
-    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
     <h1>{title}</h1>
     {updated && <p class="small muted upd">עודכן לאחרונה: {updated}</p>}
     <div class="prose measure"><slot /></div>
