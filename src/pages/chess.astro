@@ -16,7 +16,6 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
   piecesDefault="chess"
   title="⟦יודע|יודעת⟧ שחמט? חצי מהשוגי כבר אצלך"
   tabTitle="שוגי לשחקני שחמט: השחמט היפני, מה דומה ומה שונה"
-  eyebrow="⟦הכר|הכירי⟧ את השוגי"
   description="⟦משחק|משחקת⟧ שחמט ורוצה לנסות משהו חדש? שוגי הוא השחמט היפני: מה בו כבר מוכר לך, מה שונה, ואיך מגיעים למשחק ראשון תוך שעה, ישר מהטלפון."
 >
   <p class="lead">שוגי הוא השחמט היפני. הצריח, הרץ והמלך זזים בו בדיוק כמו בשחמט. מזלג הוא עדיין מזלג, ושח הוא עדיין שח. ההבדל הגדול: כלי שלכדת עובר לצד שלך, ואפשר להחזיר אותו ללוח בכל רגע, ולכן המשחק אף פעם לא נרגע.</p>
@@ -31,7 +30,7 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
   </div>
   <p class="small muted">בחינם, בעברית, עם סמלי שחמט על הכלים, בלי הרשמה ובלי להוריד אפליקציה.</p>
 
-  <section class="ask" data-chess-ask hidden aria-labelledby="ask-title">
+  <section class="ask box-note" data-chess-ask hidden aria-labelledby="ask-title">
     <div data-ask-q>
       <h2 id="ask-title" class="ask__title">רוצה כלים בסגנון שחמט?</h2>
       <div class="ask__demo" aria-hidden="true">
@@ -253,7 +252,7 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
   .lead { font-size: var(--fs-lg); line-height: 1.65; color: var(--ink); }
   .cta { display: flex; flex-wrap: wrap; gap: var(--gap-btn); margin: 24px 0 8px; }
   .cta.end { margin-top: 32px; }
-  .course-box { margin: 24px 0 8px; padding: 16px 20px; border: 1px solid var(--rule); border-radius: var(--r-card); }
+  .course-box { margin: 24px 0 8px; padding: 16px 0 0; border-top: 1px solid var(--rule); }
   .course-box .cta { margin: 12px 0 0; align-items: center; }
 
   :global(.prose) .pieces { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 1px; background: var(--rule); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
@@ -263,7 +262,7 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
   .pieces li.close { border-inline-start-color: var(--kaya-zone); }
   .pieces li.new { border-inline-start-color: var(--seal); }
   .pieces li > .pchip { flex-shrink: 0; }
-  .ask { margin: 16px 0 8px; padding: 16px 20px; background: var(--washi-2); border: 2px solid var(--seal); border-radius: var(--r-card); }
+  .ask { margin: 16px 0 8px; padding: 16px 20px; }
   .ask[hidden], .ask [hidden] { display: none; }
   :global(.prose) .ask__title { margin: 0 0 6px; font-size: var(--h-box); }
   .ask__demo { display: flex; flex-wrap: wrap; gap: 2px; margin: 0 0 12px; font-size: clamp(16px, 5vw, 30px); }

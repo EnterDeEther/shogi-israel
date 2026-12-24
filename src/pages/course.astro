@@ -54,14 +54,13 @@ const CHECK = [
   description="מסלול לימוד שוגי בעברית ובחינם, בשלוש רמות: מתחילים, בינוניים ומתקדמים. כל כלי וכל כלל מוסבר לפני שמשתמשים בו, ויש גם מסלול לשחקני שחמט."
 >
   <div class="wrap page" data-course>
-    <p class="eyebrow">⟦למד|למדי⟧ לשחק</p>
     <h1>{courseTitle}<span data-route-only="chess" hidden> לשחקני שחמט</span></h1>
     <p class="lead" data-route-only="main">כל השיעורים באתר, לפי הסדר ובשלוש רמות. כל כלי וכל כלל מוסבר לפני שמשתמשים בו, אז אפשר להתחיל בלי לדעת כלום, גם לא שחמט.</p>
     <p class="lead" data-route-only="chess" hidden>מסלול נפרד, רק עם מה שחדש לשחקן שחמט: חמשת הכלים שזזים אחרת, החזרת כלים שלכדת ללוח, ומבצרים במקום הצרחה. כל הסבר משווה לשחמט. <a href="/course/?route=main" data-route-switch="main">למסלול הרגיל, בלי השוואות לשחמט</a></p>
     <p class="small muted" data-route-only="main"><a href="/course/?route=chess" data-route-switch="chess">⟦משחק|משחקת⟧ שחמט? יש מסלול נפרד בשבילך</a></p>
     <p class="phases-note small muted">בחלק מהשיעורים כתוב אם הם שייכים לפתיחה, לאמצע המשחק או לסוף המשחק.<InfoTip id="phases" /></p>
 
-    <section class="gate card" data-gate aria-labelledby="gate-h">
+    <section class="gate card box-note" data-gate aria-labelledby="gate-h">
       <h2 id="gate-h">מסלול אישי, נקודות ודרגות</h2>
       {accountsOn ? (
         <>
@@ -75,7 +74,7 @@ const CHECK = [
       <p class="small muted">כל השיעורים פתוחים גם בלי חשבון. הנה המסלול המלא:</p>
     </section>
 
-    <section class="placement card" data-placement hidden aria-labelledby="place-h">
+    <section class="placement card box-note" data-placement hidden aria-labelledby="place-h">
       <h2 id="place-h">מאיפה מתחילים?</h2>
       <div data-place-step="questions">
         <fieldset class="q">
@@ -137,7 +136,7 @@ const CHECK = [
       <p class="small muted" data-chosen-why></p>
     </section>
 
-    <section class="next card" data-next hidden aria-labelledby="next-h">
+    <section class="next card box-note" data-next hidden aria-labelledby="next-h">
       <p class="eyebrow" id="next-h">הצעד הבא</p>
       <p class="next-where small muted" data-next-where></p>
       <h2 data-next-title></h2>
@@ -145,7 +144,7 @@ const CHECK = [
       <a class="btn" data-next-link href="/learn/introduction/"><span>⟦התחל|התחילי⟧</span></a>
     </section>
 
-    <section class="rank card" data-rank hidden aria-labelledby="rank-h">
+    <section class="rank card box-note" data-rank hidden aria-labelledby="rank-h">
       <span class="rank-kanji" lang="ja" aria-hidden="true" data-rank-kanji></span>
       <div class="rank-body">
         <p class="small muted" id="rank-h">הדרגה שלך</p>
@@ -171,7 +170,7 @@ const CHECK = [
       </div>
     </section>
 
-    <section class="done-all card" id="done" data-done-all hidden>
+    <section class="done-all card box-note" id="done" data-done-all hidden>
       <h2>סיימת את כל המסלול!</h2>
       <p>עברת את שלוש הרמות, מהמהלך הראשון ועד מט. מה עכשיו?</p>
       <AfterCourse />
@@ -521,9 +520,9 @@ const CHECK = [
   .phases-note { margin: -12px 0 24px; display: flex; align-items: center; }
   .lead { margin: 0 0 24px; font-size: var(--fs-lg); line-height: 1.65; color: var(--ink-2); }
   .link { appearance: none; background: none; border: 0; padding: 0; font: inherit; color: var(--seal); text-decoration: underline; cursor: pointer; }
-  .card { background: var(--washi-2); border: 1px solid var(--rule); border-radius: var(--r-btn); padding: 16px 20px; }
+  .card { padding: 16px 20px; }
 
-  .gate { margin: 0 0 8px; display: flex; flex-direction: column; gap: 6px; border-inline-start: 4px solid var(--seal); }
+  .gate { margin: 0 0 8px; display: flex; flex-direction: column; gap: 6px; }
   .gate h2 { margin: 0; font-size: var(--h-box); }
   .gate p { margin: 0; color: var(--ink-2); line-height: 1.6; }
   .gate-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 6px 0 !important; }
@@ -542,7 +541,7 @@ const CHECK = [
   .rank-how li { margin-bottom: 4px; }
   .xp { color: var(--seal); }
 
-  .placement { margin: 0 0 16px; display: flex; flex-direction: column; gap: 4px; border-inline-start: 4px solid var(--seal); }
+  .placement { margin: 0 0 16px; display: flex; flex-direction: column; gap: 4px; }
   .placement h2 { font-size: var(--h-box); margin: 0 0 2px; }
   .placement p { margin: 0; }
   [data-place-step] { display: flex; flex-direction: column; gap: 16px; }
@@ -556,8 +555,9 @@ const CHECK = [
     background: var(--washi); border: 1.5px solid var(--ink); border-radius: var(--r-btn);
   }
   .opt strong { font-size: 17px; }
-  .opt:hover:not(:disabled) { background: var(--washi-2); }
-  .opt[aria-pressed="true"] { border-color: var(--seal); box-shadow: inset 0 0 0 1.5px var(--seal); }
+  .opt:hover:not(:disabled, [aria-pressed="true"]) { background: var(--washi-2); }
+  .opt[aria-pressed="true"] { background: var(--ink); color: var(--washi); }
+  .opt[aria-pressed="true"] .muted { color: inherit; opacity: .85; }
   .opt:disabled { cursor: default; opacity: .7; }
   .opt[data-result="right"] { border-color: var(--ok-text); box-shadow: inset 0 0 0 1.5px var(--ok-text); opacity: 1; }
   .opt[data-result="wrong"] { border-style: dashed; opacity: 1; }
@@ -572,7 +572,7 @@ const CHECK = [
   .chosen p { margin: 0 0 4px; }
   .chosen { margin-bottom: 16px; }
 
-  .next { margin: 0 0 16px; display: flex; flex-direction: column; gap: 6px; border-inline-start: 4px solid var(--seal); }
+  .next { margin: 0 0 16px; display: flex; flex-direction: column; gap: 6px; }
   .next .eyebrow { margin: 0; }
   .next h2 { margin: 0; font-size: var(--h-section); }
   .next p { margin: 0; color: var(--ink-2); line-height: 1.6; }

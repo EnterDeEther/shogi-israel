@@ -17,13 +17,13 @@ const WHATSAPP = 'https://chat.whatsapp.com/Hl05iCdO2OY1rJIETuAien';
 
   <div class="me-grid">
     <div class="me-main">
-      <div class="next game" data-game hidden>
+      <div class="next box-card main game" data-game hidden>
         <p class="next-where">משחק פתוח · <span data-game-what></span></p>
         <p class="next-title">המשחק שלך מחכה</p>
         <a class="btn next-btn" href="/play/" data-game-link><span>⟦המשך|המשיכי⟧ את המשחק</span></a>
       </div>
 
-      <div class="next" data-next-card aria-labelledby="next-title">
+      <div class="next box-card main" data-next-card aria-labelledby="next-title">
         <p class="next-where" data-next-where>הצעד הבא במסלול</p>
         <p class="next-title" id="next-title" data-next-title>המסלול שלך</p>
         <p class="next-why" data-next-why></p>
@@ -63,7 +63,7 @@ const WHATSAPP = 'https://chat.whatsapp.com/Hl05iCdO2OY1rJIETuAien';
         </li>
       </ul>
 
-      <aside class="rank" aria-labelledby="rank-h" data-tour="rank">
+      <aside class="rank box-note" aria-labelledby="rank-h" data-tour="rank">
         <span class="rank-kanji" lang="ja" aria-hidden="true" data-rank-kanji>十五級</span>
         <div class="rank-body">
           <p class="rank-row"><span class="rank-name" data-rank-name>15 קיו</span><span class="rank-head" id="rank-h">דרגת הלימוד שלך · במסלול</span><InfoTip id="rank" /></p>
@@ -77,7 +77,7 @@ const WHATSAPP = 'https://chat.whatsapp.com/Hl05iCdO2OY1rJIETuAien';
   </div>
 
   {accounts && (
-    <div class="invite" data-signed-out-only data-invite aria-labelledby="invite-h">
+    <div class="invite box-note" data-signed-out-only data-invite aria-labelledby="invite-h">
       <p class="invite-head" id="invite-h"><span data-invite-head>כרגע ההתקדמות שלך שמורה רק בדפדפן הזה.</span> עם חשבון בחינם:</p>
       <ul class="invite-list">
         <li>ההתקדמות נשמרת בכל מכשיר, בטלפון ובמחשב.</li>
@@ -109,7 +109,7 @@ const WHATSAPP = 'https://chat.whatsapp.com/Hl05iCdO2OY1rJIETuAien';
     <ol class="units">
       {LEVELS.map((l, i) => (
         <li>
-          <a class="unit" href={`/course/#${l}`} data-level={l}>
+          <a class="unit box-card" href={`/course/#${l}`} data-level={l}>
             <span class="unit-tag small">רמה {i + 1} מתוך {LEVELS.length}</span>
             <strong class="unit-title">{LEVEL_INFO[l].title}</strong>
             <span class="unit-goal small">{LEVEL_INFO[l].goal}</span>
@@ -312,7 +312,7 @@ const WHATSAPP = 'https://chat.whatsapp.com/Hl05iCdO2OY1rJIETuAien';
   .bar { height: 8px; border-radius: 999px; background: var(--rule); overflow: hidden; }
   .bar span { display: block; height: 100%; width: 0; background: var(--seal); border-radius: inherit; transition: width .3s; }
 
-  .next { background: var(--ink); color: var(--washi); border-radius: var(--r-card); padding: 24px 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-2); }
+  .next { padding: 24px 20px; display: flex; flex-direction: column; gap: 12px; }
   .next[hidden] { display: none; }
   .next p { margin: 0; }
   .next-where { font-size: 14px; font-weight: 700; line-height: 1.5; opacity: .8; }
@@ -342,7 +342,7 @@ const WHATSAPP = 'https://chat.whatsapp.com/Hl05iCdO2OY1rJIETuAien';
   .tile-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; color: var(--seal); text-decoration: none; align-self: flex-start; }
   .tile-link:hover { text-decoration: underline; }
 
-  .rank { display: flex; gap: 12px; align-items: flex-start; background: var(--washi-2); border: 1px solid var(--rule); border-radius: var(--r-card); padding: 12px 16px; }
+  .rank { display: flex; gap: 12px; align-items: flex-start; padding: 12px 16px; }
   .rank p { margin: 0; }
   .rank-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
   .rank-row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
@@ -353,7 +353,7 @@ const WHATSAPP = 'https://chat.whatsapp.com/Hl05iCdO2OY1rJIETuAien';
   .rank-text, .rank-guest { color: var(--ink-2); line-height: 1.5; }
   .me:has(.invite:not([hidden])) .rank-guest { display: none; }
 
-  .invite { margin-top: 12px; background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-card); padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: var(--shadow-1); }
+  .invite { margin-top: 12px; padding: 16px 20px; display: flex; flex-direction: column; gap: 12px; }
   .invite[hidden] { display: none; }
   .invite p { margin: 0; }
   .invite-head { font-weight: 700; font-size: 16px; line-height: 1.5; }
@@ -367,8 +367,7 @@ const WHATSAPP = 'https://chat.whatsapp.com/Hl05iCdO2OY1rJIETuAien';
   .head-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
 
   .units { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-  .unit { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 12px 16px; border: 1px solid var(--rule); border-radius: var(--r-btn); color: var(--ink); text-decoration: none; background: var(--washi); }
-  .unit:hover { border-color: var(--seal); }
+  .unit { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 12px 16px; }
   .unit[data-current] { box-shadow: inset 0 0 0 2px var(--seal); border-color: var(--seal); }
   .unit-tag { color: var(--seal); font-weight: 700; }
   .unit-title { font-family: var(--f-display); font-size: var(--h-list); font-weight: 700; }

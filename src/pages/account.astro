@@ -171,7 +171,7 @@ const levelCounts = Object.fromEntries(stages.map((s) => [s.key, s.levels.length
           </div>
 
           <h2>מסלול לימוד אישי</h2>
-          <div class="course-card" data-course-card>
+          <div class="course-card box-note" data-course-card>
             <p class="small muted" data-course-where></p>
             <p class="course-rank"><span class="course-kanji" lang="ja" aria-hidden="true" data-course-kanji></span> <span><strong data-course-rank></strong><InfoTip id="rank" /></span> <span><span class="small muted" data-course-xp></span><InfoTip id="points" /></span></p>
             <p class="small"><a href="/ranks/#site">דרגת לימוד באתר, לא דרגה רשמית</a></p>
@@ -760,7 +760,7 @@ const levelCounts = Object.fromEntries(stages.map((s) => [s.key, s.levels.length
   .rules li.miss { color: var(--seal); font-weight: 500; }
   .ok { color: var(--ink); font-weight: 500; }
   .ok:empty { display: none; }
-  .details { margin: 0; display: flex; flex-direction: column; border: 1px solid var(--rule); border-radius: var(--r-card); padding: 4px 16px; background: var(--washi-2); }
+  .details { margin: 0; display: flex; flex-direction: column; border-radius: var(--r-card); padding: 4px 16px; background: var(--washi-2); }
   .details div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid var(--rule); }
   .details div:last-child { border-bottom: 0; }
   .details dt { font-weight: 700; }
@@ -768,12 +768,12 @@ const levelCounts = Object.fromEntries(stages.map((s) => [s.key, s.levels.length
   .details .link { min-height: 32px; font-size: 15px; }
   .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 0; }
   .stats[data-games] { grid-template-columns: repeat(3, 1fr); }
-  .stats div { border: 1px solid var(--rule); border-radius: var(--r-card); padding: 12px 16px; background: var(--washi-2); }
+  .stats div { border-radius: var(--r-card); padding: 12px 16px; background: var(--washi-2); }
   .stats dt { font-size: 14px; color: var(--muted); }
   .stats dd { margin: 2px 0 0; font: 900 26px/1.2 var(--f-display); font-variant-numeric: tabular-nums; }
-  .course-card { border: 1px solid var(--rule); border-inline-start: 4px solid var(--seal); border-radius: var(--r-btn); padding: 12px 16px; background: var(--washi-2); display: flex; flex-direction: column; gap: 6px; }
+  .course-card { padding: 12px 16px; display: flex; flex-direction: column; gap: 6px; }
   .course-card p { margin: 0; }
-  .welcome { border: 1px solid var(--rule); border-radius: var(--r-card); padding: 16px 20px; margin-top: 16px; background: var(--washi-2); }
+  .welcome { border-radius: var(--r-card); padding: 16px 20px; margin-top: 16px; background: var(--washi-2); }
   .welcome h2 { margin: 0 0 6px; font-size: var(--h-box); }
   .welcome p { margin: 0; }
   .welcome-cta { display: flex; flex-wrap: wrap; gap: var(--gap-btn); margin-top: 12px !important; }
@@ -792,7 +792,7 @@ const levelCounts = Object.fromEntries(stages.map((s) => [s.key, s.levels.length
   .push-wrap { margin-top: 16px; }
   .notify { border: 0; padding: 0; margin: 0; min-width: 0; }
   .notify legend { padding: 0; margin: 0 0 8px; font-weight: 700; }
-  .notify-box { border: 1px solid var(--rule); border-radius: var(--r-card); padding: 4px 16px; background: var(--washi-2); }
+  .notify-box { border-radius: var(--r-card); padding: 4px 16px; background: var(--washi-2); }
   .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; padding: 8px 0; border-bottom: 1px solid var(--rule); cursor: pointer; }
   .switch-row:last-child { border-bottom: 0; }
   .switch-row > span { display: flex; flex-direction: column; }

@@ -1,18 +1,16 @@
 .friend-page { padding-block: 28px 56px; max-width: 760px; }
 .friend-page--wide { max-width: 1060px; }
 .friend-page--wide > .friend-card { max-width: 760px; }
-.friend-top { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+.friend-top { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 22px; }
 .friend-top h1 { margin: 0; }
 .friend-top p { margin: 4px 0 0; }
 .friend-top .ico {
-  display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; flex-shrink: 0;
-  background: color-mix(in srgb, var(--seal) 12%, transparent); color: var(--seal);
+  display: grid; place-items: center; flex-shrink: 0; color: var(--seal); font-size: var(--h-page); height: 1.15em;
 }
+.friend-top .ico svg { width: .85em; height: .85em; }
 .friend-hub { display: flex; flex-direction: column; gap: 18px; }
-.friend-card {
-  display: flex; flex-direction: column; align-items: flex-start; gap: 14px; padding: 20px 22px;
-  background: var(--surface); border: 1px solid var(--rule); border-radius: var(--r-card); box-shadow: var(--shadow-1);
-}
+.friend-card { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.friend-card:not([hidden]) ~ .friend-card { padding-top: 18px; border-top: 1px solid var(--rule); }
 .friend-card[hidden] { display: none; }
 .friend-card h2 { margin: 0; font-size: var(--h-box); }
 .friend-card p { margin: 0; }
@@ -63,7 +61,7 @@ a.friend-row__main:hover strong { text-decoration: underline; }
 .play .friend-signal strong { display: inline; font-size: inherit; }
 .play .tool .label { display: block; }
 .play .next-in-course { margin: 10px 0 0; }
-.friend-bug { margin: 16px 0 0; padding: 12px 16px; border: 1px solid var(--rule); border-radius: var(--r-card); background: var(--washi-2); }
+.friend-bug { margin: 16px 0 0; padding: 12px 16px; }
 .friend-bug summary { cursor: pointer; font-weight: 600; min-height: 32px; }
 .friend-bug[open] { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
 .friend-bug p { margin: 0; }
@@ -71,7 +69,7 @@ a.friend-row__main:hover strong { text-decoration: underline; }
 .friend-bug label { font-weight: 700; }
 .friend-bug .btn { min-height: var(--btn-sm); padding: 0 18px; margin-top: 12px; border-radius: var(--r-btn-sm); font-size: var(--fs-sm); }
 .friend-bug textarea { width: 100%; box-sizing: border-box; padding: 10px 12px; font: 16px/1.5 var(--f-body); color: var(--ink); background: var(--washi); border: 1.5px solid var(--rule); border-radius: 6px; resize: vertical; }
-.friend-bug .choice[aria-pressed="true"] { background: var(--seal); border-color: var(--seal); color: var(--on-seal); }
+.friend-bug .choice[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--washi); }
 .friend-more { width: 100%; }
 .friend-rest label { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; min-height: 32px; cursor: pointer; }
 .friend-rest input { width: 20px; height: 20px; accent-color: var(--seal); }

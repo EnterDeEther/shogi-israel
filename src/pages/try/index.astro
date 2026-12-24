@@ -38,15 +38,15 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
 
       <div class="watch__side">
         <div data-pane="intro">
-          <div class="box">
+          <div class="box box-note">
             <h2>איך קוראים את הלוח</h2>
             <p><strong>הפותח</strong> משחק ראשון, מלמטה. <strong>המשיב</strong> משחק מלמעלה, והכלים שלו הפוכים, עם החוד כלפי מטה. המטרה היא לתת <strong>מט</strong>, כלומר לתקוף את המלך של היריב כך שאין לו מוצא.</p>
           </div>
-          <div class="box">
+          <div class="box box-note">
             <h2>איך מזהים כלי</h2>
             <p>על כל כלי כתוב סימן שאומר מה הוא. המלך, למשל, נראה כך: <span class="pchip" data-p="K" role="img" aria-label="מלך"></span>. כלים נוספים נכיר בדרך. בכפתורים שמתחת ללוח אפשר לבחור איך ייראו הסימנים: עברית, שחמט, אנגלית או קאנג׳י.</p>
           </div>
-          <div class="box">
+          <div class="box box-note">
             <h2>שלושת שלבי המשחק</h2>
             <p>פתיחה, אמצע המשחק וסוף המשחק. בתחילת כל שלב נסביר מה קורה בו, ובראש העמוד יסומן באיזה שלב אנחנו.</p>
           </div>
@@ -58,7 +58,7 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
             <h2 data-phase-name></h2>
             <p data-phase-note></p>
           </div>
-          <article class="card" aria-live="off">
+          <article class="card box-task" aria-live="off">
             <div class="card__meta"><span class="small muted" data-who></span><span class="tags" data-tags></span></div>
             <h2 class="card__title" data-title></h2>
             <p data-text></p>
@@ -68,7 +68,7 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
         </div>
 
         <div data-pane="summary" hidden>
-          <div class="box box--done">
+          <div class="box box-note box--done">
             <h2>זה היה משחק שלם.</h2>
             <p>עכשיו ⟦אתה|את⟧ ⟦יודע|יודעת⟧ איך נראה משחק שוגי, מההתחלה ועד המט.</p>
           </div>
@@ -126,11 +126,10 @@ const arrow = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" strok
   .watch__side [data-pane][hidden] { display: none; }
   .watch__side h2 { margin: 0 0 6px; font-size: var(--h-box); }
   .watch__side p { margin: 0; line-height: var(--lh-body); color: var(--ink-2); }
-  .box { background: var(--washi-2); border-radius: var(--r-card); padding: 16px 20px; }
+  .box { padding: 16px 20px; }
   .box--done h2 { font-size: var(--h-section); color: var(--seal); }
-  .phase { border-inline-start: 4px solid var(--seal); padding: 4px 14px; }
   .phase h2 { color: var(--seal); }
-  .card { background: var(--washi); border: 1.5px solid var(--ink); border-radius: var(--r-card); padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; }
+  .card { padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; }
   .card__meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
   .card__title { font-size: var(--h-card) !important; font-weight: 700; margin: 0 !important; }
   .card p { font-size: 17px; color: var(--ink); }

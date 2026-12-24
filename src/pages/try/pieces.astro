@@ -29,13 +29,13 @@ const hasPlay = pageExists('/play/');
     <div class="trypc__grid" data-play>
       <div class="trypc__side">
         <div data-pane="ask">
-          <div class="box">
+          <div class="box box-note">
             <h2 class="sm">מה נלמד</h2>
             <p data-learn></p>
           </div>
           <h2 class="title" data-title tabindex="-1" data-ask-focus></h2>
           <p data-task></p>
-          <div class="tip"><strong>טיפ</strong><span data-tip></span></div>
+          <div class="tip box-note"><strong>טיפ</strong><span data-tip></span></div>
           <p class="feedback" data-feedback role="status" hidden></p>
           <div class="row">
             <button type="button" class="btn btn-ghost" data-hint>רמז</button>
@@ -44,7 +44,7 @@ const hasPlay = pageExists('/play/');
           </div>
         </div>
         <div data-pane="done" hidden>
-          <div class="done">
+          <div class="done box-note">
             <h2 data-done-title></h2>
             <p data-done-text></p>
           </div>
@@ -71,7 +71,6 @@ const hasPlay = pageExists('/play/');
     </div>
 
     <section data-pane="end" class="end" aria-labelledby="end-h" hidden>
-      <p class="eyebrow">שלושה כלים · סיימת</p>
       <h2 id="end-h" tabindex="-1">שלושה כלים, שלוש לכידות.</h2>
       <div class="end__grid">
         <div class="end__hand">
@@ -147,14 +146,14 @@ const hasPlay = pageExists('/play/');
   .sm { font-size: var(--h-list); margin-bottom: 4px !important; }
   .title { font-size: var(--h-section); }
   .title:focus { outline: none; }
-  .box { background: var(--washi-2); border-radius: var(--r-card); padding: 16px 20px; }
-  .tip { background: var(--washi); border: 1.5px solid var(--ink); border-radius: var(--r-card); padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; }
+  .box { padding: 16px 20px; }
+  .tip { padding: 12px 16px; display: flex; flex-direction: column; gap: 4px; }
   .tip strong { color: var(--seal); font-size: 14px; }
   .feedback { font-weight: 700; color: var(--ink) !important; }
   .feedback[hidden] { display: none; }
   .row { display: flex; flex-wrap: wrap; gap: var(--gap-btn); }
   .row .btn { min-height: var(--btn-md); font-size: var(--fs-md); }
-  .done { border-inline-start: 5px solid var(--seal); background: var(--washi-2); border-radius: var(--r-btn); padding: 16px 20px; }
+  .done { padding: 16px 20px; }
   .done h2 { color: var(--seal); font-size: var(--h-section); margin-bottom: 4px !important; }
 
   .end { display: flex; flex-direction: column; gap: 16px; }

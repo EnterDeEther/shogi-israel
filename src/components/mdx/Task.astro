@@ -3,7 +3,7 @@ interface Props { answer?: string; hint?: string; why?: string }
 const { answer, hint, why } = Astro.props;
 const choice = answer === 'sente' || answer === 'gote';
 ---
-<div class="task" data-task data-answer={answer} data-hint={hint} data-why={why} data-kind={answer ? (choice ? 'choice' : 'board') : 'none'}>
+<div class="task box-task" data-task data-answer={answer} data-hint={hint} data-why={why} data-kind={answer ? (choice ? 'choice' : 'board') : 'none'}>
   <p class="task-label">{answer ? '⟦נסה|נסי⟧ בעצמך' : 'לפני שממשיכים'}</p>
   <div class="task-body"><slot /></div>
   {choice && (
@@ -16,7 +16,7 @@ const choice = answer === 'sente' || answer === 'gote';
 </div>
 
 <style>
-  .task { margin: 24px 0 8px; padding: 16px 20px; border: 1.5px solid var(--ink); border-radius: var(--r-card); }
+  .task { margin: 24px 0 8px; padding: 16px 20px; }
   .task-label { margin: 0 0 4px; font-size: var(--fs-xs); line-height: var(--lh-small); font-weight: 800; color: var(--seal); letter-spacing: 0.3px; }
   .task-body { font-size: var(--fs-base); line-height: var(--lh-body); }
   .task-body :global(p) { margin: 0; }

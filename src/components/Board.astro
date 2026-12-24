@@ -31,11 +31,12 @@ const handOf = (side: 'sente' | 'gote') =>
   Object.entries(pos.hands[side]).map(([t, n]) => ({ t, n }));
 const goteHand = handOf('gote');
 const senteHand = handOf('sente');
+const hasPieces = pos.squares.some((s) => s.piece) || goteHand.length + senteHand.length > 0;
 const handPieces = (hand: { t: string; n: number }[], side: 'sente' | 'gote') =>
   hand.map((h) => ({ n: h.n, p: { type: h.t as PieceType, side, promoted: false } }));
 ---
 <figure class:list={['board-fig', size, { reveal, kanji, 'hl-ok': tone === 'ok' }]} data-board>
-  {toggle && !kanji && (
+  {toggle && !kanji && hasPieces && (
     <div class="board-head">
       <span class="small muted">סימון הכלים</span>
       <PieceToggle />
