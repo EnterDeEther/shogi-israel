@@ -557,6 +557,7 @@ const CHECK = [
   .opt strong { font-size: 17px; }
   .opt:hover:not(:disabled, [aria-pressed="true"]) { background: var(--washi-2); }
   .opt[aria-pressed="true"] { background: var(--ink); color: var(--washi); }
+  .opt[aria-pressed="true"] .muted { color: inherit; opacity: .85; }
   .opt:disabled { cursor: default; opacity: .7; }
   .opt[data-result="right"] { border-color: var(--ok-text); box-shadow: inset 0 0 0 1.5px var(--ok-text); opacity: 1; }
   .opt[data-result="wrong"] { border-style: dashed; opacity: 1; }

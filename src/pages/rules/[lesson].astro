@@ -129,7 +129,7 @@ const practice = (PRACTICE[stub.slug] ?? []).filter((p) => learnPages.has(p.stag
   .prose > :global(ul), .prose > :global(ol) { padding-inline-start: 22px; margin: 0 0 16px; }
   .prose > :global(ul > li), .prose > :global(ol > li) { margin-bottom: 8px; }
   .prose :global(hr) { border: 0; height: 1px; background: var(--rule); margin: 48px 0 32px; }
-  .prose > :global(:is(.board-fig, :has(.board-fig)) ~ * .board-head), .prose :global(.board-fig ~ .board-fig > .board-head) { display: none; }
+  .prose > :global(:has(.board-head) ~ * .board-head), .prose :global(.board-fig:has(> .board-head) ~ .board-fig > .board-head) { display: none; }
   .prose :global(table) { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 15px; }
   .prose :global(th), .prose :global(td) { padding: 10px 8px; border-bottom: 1px solid var(--rule); text-align: start; vertical-align: top; }
   .prose :global(th) { font-weight: 700; color: var(--muted); font-size: 13px; border-bottom: 1.5px solid var(--ink); }
