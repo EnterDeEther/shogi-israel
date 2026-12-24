@@ -32,7 +32,13 @@ export function genderHtml(html: string): string {
   return out + markup(html.slice(last));
 }
 
+const runs = (script: string): boolean => {
+  const type = /^<script\b[^>]*?\stype\s*=\s*["']?([^"'\s>]+)/i.exec(script)?.[1].toLowerCase();
+  return !type || type === 'module' || type === 'text/javascript';
+};
+
 function rawText(el: string, tag: string): string {
+  if (tag === 'script' && runs(el)) return el;
   if (tag !== 'title' || !hasToken(el)) return resolve(el);
   const m = /^(<title\b[^>]*)>([\s\S]*)<\/title>$/i.exec(el);
   return m ? `${resolve(m[1])} data-g="${escAttr(m[2])}">${resolve(m[2])}</title>` : resolve(el);

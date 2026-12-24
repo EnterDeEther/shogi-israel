@@ -28,8 +28,14 @@ describe('genderHtml', () => {
   });
   test('other attributes and raw-text elements take the masculine form', () => {
     expect(genderHtml('<meta content="⟦נסה|נסי⟧ שוגי">')).toBe('<meta content="נסה שוגי">');
-    expect(genderHtml('<script>const t = "⟦נסה|נסי⟧";</script>')).toBe('<script>const t = "נסה";</script>');
+    expect(genderHtml('<script type="application/ld+json">{"name":"⟦נסה|נסי⟧"}</script>')).toBe('<script type="application/ld+json">{"name":"נסה"}</script>');
     expect(genderHtml('<option>⟦בחר|בחרי⟧</option>')).toBe('<option>בחר</option>');
+  });
+  test('a script that runs is left as written, so its CSP hash still matches', () => {
+    for (const open of ['<script>', '<script type="module">', '<script type="text/javascript" data-x="1">', "<script type='module'>"]) {
+      const el = `${open}const t = "⟦נסה|נסי⟧";</script>`;
+      expect(genderHtml(`<p>⟦נסה|נסי⟧</p>${el}`)).toBe(`<p><span class="gm">נסה</span><span class="gf" data-t="נסי"></span></p>${el}`);
+    }
   });
   test('the title keeps both forms for the page script', () => {
     expect(genderHtml('<title>⟦יודע|יודעת⟧ שחמט?</title>')).toBe('<title data-g="⟦יודע|יודעת⟧ שחמט?">יודע שחמט?</title>');
